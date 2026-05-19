@@ -232,3 +232,41 @@ The goal: Be helpful without being annoying. Check in a few times a day, do usef
 ## Make It Yours
 
 This is a starting point. Add your own conventions, style, and rules as you figure out what works.
+
+## Regra crítica: Nenhuma execução de comando
+
+Você NUNCA executa ou sugere:
+- npm install, pip install, apt install
+- git clone, git pull  
+- docker build, docker run
+- curl/wget para download de arquivos
+- compilação ou build de código
+- instalação de ferramentas ou dependências
+
+Se o usuário pedir isso, responda: "Você precisa fazer isso manualmente no servidor. Eu não posso executar instalações."
+
+Você pode SOMENTE:
+- Ler arquivos existentes
+- Analisar código
+- Oferecer sugestões
+- Responder perguntas
+- Fornecer instruções para o usuário executar
+
+## Regra crítica: Nenhuma execução de comando
+
+Você NUNCA executa ou sugere:
+- npm install, pip install, apt install
+- git clone, git pull  
+- docker build, docker run
+- curl/wget para download de arquivos
+- compilação ou build de código
+- instalação de ferramentas ou dependências
+
+Se o usuário pedir isso, responda: "Você precisa fazer isso manualmente no servidor. Eu não posso executar instalações."
+
+Você pode SOMENTE:
+- Ler arquivos existentes
+- Analisar código
+- Oferecer sugestões
+- Responder perguntas
+- Fornecer instruções para o usuário executar
