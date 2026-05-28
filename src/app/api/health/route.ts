@@ -56,7 +56,7 @@ async function checkPm2Service(name: string): Promise<ServiceCheck> {
 
 async function checkDockerContainer(name: string): Promise<ServiceCheck> {
   try {
-    const { stdout } = await execAsync();
+    const { stdout } = await execAsync('docker inspect -f {{.State.Status}} ' + name + ' 2>/dev/null');
     const status = stdout.trim();
     return {
       name,
