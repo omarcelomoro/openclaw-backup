@@ -1,0 +1,174 @@
+# PRD - Mission Control Livri/OpenClaw
+
+**Data:** 2026-05-27  
+**Produto:** Mission Control / TenacitOS da Livri  
+**URL atual:** https://livri.leevrecorretora.com.br  
+**Status:** cockpit interno em evolucao, nao produto final
+
+## 1. Contexto
+
+O Mission Control e o painel interno para dar visibilidade operacional da Livri/OpenClaw. Ele roda no repo `tenacitOS`, com Next.js, React, Tailwind, PM2 e Traefik.
+
+Estado real atual:
+- DNS `livri.leevrecorretora.com.br` aponta para `187.77.247.207`.
+- HTTPS esta ativo com certificado Let's Encrypt via Traefik.
+- App roda no PM2 como `livri-mission-control`, porta local `3001`.
+- Proxy local Docker/Nginx em `/opt/livri-mission-control-proxy` encaminha para `127.0.0.1:3001`.
+- `/api/health` foi ajustado para checar PM2, HTTP local, Traefik, proxy do dominio e Anthropic API.
+
+## 2. Problema
+
+A operacao da Livri/OpenClaw ainda depende demais de verificacoes manuais, mensagens soltas e memoria espalhada. Quando algo falha, Marcelo precisa perguntar status ou investigar por fora.
+
+O problema central nao e falta de tela. E falta de confiabilidade operacional:
+- saber rapidamente se o agente, VPS, PM2, Traefik, DNS e APIs estao saudaveis;
+- identificar erro de saldo/API sem interpretar logs crus;
+- proteger secrets e arquivos sensiveis;
+- transformar memoria, sessoes e cron em acompanhamento claro;
+- ter runbook para deploy, restart e rollback.
+
+## 3. Objetivo
+
+Transformar o Mission Control em cockpit interno confiavel para operar a Livri/OpenClaw com menos cegueira, menos retrabalho e mais previsibilidade.
+
+O produto deve responder, em ate 30 segundos:
+1. O sistema esta saudavel?
+2. O que falhou?
+3. Quem/qual processo foi afetado?
+4. Qual acao segura posso tomar agora?
+5. Onde esta o historico do que aconteceu?
+
+## 4. Nao Objetivos
+
+Nesta fase, nao vamos tratar o Mission Control como SaaS publico, CRM, BI completo, substituto do HubSpot ou ferramenta para clientes finais.
+
+Tambem nao entra no MVP:
+- OAuth completo;
+- multi-tenant;
+- app mobile;
+- automacoes externas sensiveis sem confirmacao;
+- Office 3D como prioridade operacional.
+
+## 5. Usuarios
+
+**Primario:** Marcelo, como operador/dono da Leevre.  
+**Secundario:** Livri, para consultar estado, memoria e logs antes de agir.  
+**Futuro:** equipe interna ou operadores autorizados.
+
+## 6. Principios de Produto
+
+1. **Seguranca antes de conveniencia:** qualquer acao sensivel precisa ser limitada, auditada e reversivel quando possivel.
+2. **Status real, nao decorativo:** healthcheck precisa refletir dependencias reais.
+3. **Operacao antes de estetica:** priorizar diagnostico, logs, runbook e memoria util.
+4. **Menos abas, mais decisao:** cada tela deve ajudar Marcelo a entender ou agir.
+5. **Sem secrets no browser:** o painel nao deve expor `.env`, chaves, senhas, tokens ou credenciais.
+
+## 7. MVP Recomendado
+
+### 7.1 Health & Infra
+
+Consolidar uma tela de saude com:
+- PM2 `livri-mission-control`;
+- HTTP local `127.0.0.1:3001`;
+- Traefik;
+- proxy `livri-mission-control-proxy`;
+- HTTPS publico;
+- APIs relevantes;
+- disco, memoria e CPU;
+- status de DNS e certificado.
+
+Critério de aceite:
+- `/api/health` retorna `healthy`, `degraded` ou `critical` com causa explicita.
+- A UI mostra causa, impacto e acao recomendada.
+
+### 7.2 Segurança de Arquivos
+
+Endurecer file/memory browser:
+- bloquear `.env`, `.env.*`, `credentials`, `key`, `token`, `secret`, `*.pem`, `*.key`, `*.db` sensivel;
+- impedir leitura bruta de arquivos fora dos diretorios autorizados;
+- registrar tentativa bloqueada em activity log;
+- permitir apenas paths explicitamente seguros.
+
+Critério de aceite:
+- tentar acessar `.env` via API retorna `403`.
+- tentativa aparece como evento de seguranca.
+
+### 7.3 Activity Log Real
+
+Transformar atividades em log operacional confiavel:
+- registrar quick actions;
+- registrar erros de API/provider;
+- registrar eventos de cron;
+- registrar alteracoes em memoria/arquivos permitidos;
+- separar `success`, `warning`, `error`, `blocked`.
+
+Critério de aceite:
+- cada acao relevante tem timestamp, tipo, status, duracao, agente e metadata segura.
+
+### 7.4 Provider/API Billing Alert
+
+Criar alerta claro para erro de saldo/credito de provider:
+- detectar mensagens conhecidas de billing;
+- mostrar banner no dashboard;
+- criar notification;
+- registrar no activity log;
+- sugerir acao: trocar provider/key ou recarregar creditos.
+
+Critério de aceite:
+- erro de billing nao fica enterrado em log tecnico.
+
+### 7.5 Runbook Operacional
+
+Documentar:
+- arquitetura atual DNS -> Traefik -> proxy local -> PM2 -> Next.js;
+- comandos de status;
+- restart seguro;
+- rollback basico;
+- renovacao/verificacao de certificado;
+- rotacao de senha do cPanel exposta em imagem.
+
+Critério de aceite:
+- qualquer agente consegue diagnosticar o Mission Control sem depender da memoria da conversa.
+
+## 8. Versao 2
+
+Depois do MVP:
+- cron manager mais completo;
+- painel de sessoes com filtros melhores;
+- custos por modelo/provider;
+- browser de memoria com edicao segura;
+- busca global com highlights;
+- terminal somente leitura mais forte;
+- quick actions com confirmacao, escopo e auditoria;
+- export de relatorios.
+
+## 9. Riscos
+
+| Risco | Impacto | Mitigacao |
+|---|---:|---|
+| Exposicao de secrets pelo file browser | Alto | denylist + allowlist + testes |
+| Quick actions destrutivas | Alto | allowlist, confirmacao e logs |
+| Healthcheck falso positivo | Medio | checar dependencias reais e causa |
+| PRD virar lista grande demais | Medio | MVP em blocos pequenos |
+| Misturar cockpit com CRM | Medio | manter HubSpot separado |
+
+## 10. Metricas
+
+- Tempo para diagnosticar falha critica: alvo < 30s.
+- Falhas com causa visivel na UI: alvo > 90%.
+- Tentativas de acesso a arquivo sensivel bloqueadas: 100%.
+- Eventos operacionais relevantes registrados: > 95%.
+- Runbook atualizado apos mudancas de infra: 100%.
+
+## 11. Prioridade de Implementacao
+
+1. Segurança do file browser.
+2. Healthcheck expandido com causa/impacto.
+3. Activity log real e eventos de seguranca.
+4. Billing/provider alert.
+5. Runbook de operacao.
+6. Melhorias de UI para decisao.
+
+## 12. Decisao
+
+O Mission Control e util e deve continuar, mas com posicionamento correto: cockpit interno operacional. A prioridade agora e confiabilidade, seguranca e diagnostico. Recursos visuais e automacoes avancadas so entram depois que o painel for seguro e operacionalmente confiavel.

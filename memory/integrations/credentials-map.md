@@ -14,6 +14,7 @@
 | Gmail (atendimentolivri@gmail.com) | `/root/.openclaw/.env` | ativo |
 | Google Workspace (gog OAuth) | `/root/.openclaw/gog_client_secret.json` + `.env` (GOG_KEYRING_PASSWORD) | ativo — 2 contas autenticadas |
 | HubSpot CRM (Leevre) | `/root/.openclaw/.env` → `HUBSPOT_API_KEY` | ativo — Private App "Livri" |
+| cPanel leevrecorretora.com.br | — | usado pontualmente via credencial enviada por imagem; recomendável rotacionar a senha e salvar em cofre antes de reutilizar |
 | Agger API | — | pendente — verificar documentação |
 | Bitwarden | — | pendente — não instalado |
 

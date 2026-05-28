@@ -16,6 +16,12 @@
 - [ ] Confirmar se `tools.exec.security` ainda está em `full`
 - [ ] Confirmar se já existiu `MEMORY.md` funcional antes ou se essa camada nunca ficou pronta
 
+## Fila de execução — Mission Control (ordem)
+- [x] **1. HTTPS com Traefik** — `livri.leevrecorretora.com.br` aponta para a VPS `187.77.247.207`; Traefik publica HTTPS e repassa para Mission Control na porta 3001 via proxy local
+- [ ] **2. Montar PRD completo** do Mission Control com fixes e plano de deploy para nossa estrutura
+- [ ] **3. Instalar superpowers** do repo `https://github.com/omarcelomoro/superpowers`
+- [ ] **4. Usar brainstorm & writing-plans do superpowers** para revisar o PRD do Mission Control e trazer resultados
+
 ## Depois / estrutural
 - [ ] Consolidar mapas das ferramentas principais da operação
 - [x] Criar rotina leve de revisão de pendências e itens parados — ver `rotinas/rotina-operacional-revisao-pendencias-followup-leevre.md`
