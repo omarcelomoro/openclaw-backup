@@ -25,10 +25,19 @@
   --border-strong: #3A3A3A;
   
   /* Accent */
-  --accent: #FF3B30;
-  --accent-soft: rgba(255, 59, 48, 0.125);
-  --accent-hover: #FF524A;
-  --accent-muted: rgba(255, 59, 48, 0.1); /* legacy */
+  --accent: #7C3AED;
+  --accent-soft: rgba(124, 58, 237, 0.125);
+  --accent-hover: #6D28D9;
+  --accent-muted: rgba(124, 58, 237, 0.1); /* legacy */
+
+  /* Amora Brand Palette */
+  --amora-purple: #7C3AED;
+  --amora-grape: #5B21B6;
+  --amora-violet: #8B5CF6;
+  --amora-pink: #EC4899;
+  --amora-rose: #F43F5E;
+  --amora-lavender: #C4B5FD;
+  --amora-soft: rgba(124, 58, 237, 0.15);
   
   /* Text Colors */
   --text-primary: #FFFFFF;
