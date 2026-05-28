@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { promises as fs } from "fs";
 import path from "path";
+import { decideFileAccess } from "@/lib/file-access-policy";
 
 const OPENCLAW_DIR = process.env.OPENCLAW_DIR || "/root/.openclaw";
 
@@ -126,7 +127,15 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    const fullPath = path.join(workspacePath, safePath);
+    const decision = decideFileAccess(workspacePath, safePath);
+    if (!decision.allowed) {
+      return NextResponse.json(
+        { error: decision.reason },
+        { status: decision.status }
+      );
+    }
+
+    const fullPath = decision.fullPath;
     if (!(await fileExists(fullPath))) {
       return NextResponse.json(
         { error: "File not found" },
@@ -175,7 +184,15 @@ export async function PUT(request: NextRequest) {
       );
     }
 
-    const fullPath = path.join(workspacePath, safePath);
+    const decision = decideFileAccess(workspacePath, safePath);
+    if (!decision.allowed) {
+      return NextResponse.json(
+        { error: decision.reason },
+        { status: decision.status }
+      );
+    }
+
+    const fullPath = decision.fullPath;
 
     // Create memory directory if needed
     const dir = path.dirname(fullPath);

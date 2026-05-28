@@ -30,16 +30,6 @@ async function checkUrl(url: string, timeoutMs = 5000): Promise<{ status: 'up' |
   }
 }
 
-async function checkSystemdService(name: string): Promise<ServiceCheck> {
-  try {
-    const { stdout } = await execAsync(`systemctl is-active ${name} 2>/dev/null`);
-    const active = stdout.trim() === 'active';
-    return { name, status: active ? 'up' : 'down', details: stdout.trim() };
-  } catch {
-    return { name, status: 'down', details: 'service not found' };
-  }
-}
-
 async function checkPm2Service(name: string): Promise<ServiceCheck> {
   try {
     const { stdout } = await execAsync('pm2 jlist 2>/dev/null');
@@ -53,41 +43,52 @@ async function checkPm2Service(name: string): Promise<ServiceCheck> {
   }
 }
 
+async function checkDockerContainer(name: string): Promise<ServiceCheck> {
+  try {
+    const { stdout } = await execAsync(`docker inspect -f '{{.State.Status}}' ${name} 2>/dev/null`);
+    const status = stdout.trim();
+    return {
+      name,
+      status: status === 'running' ? 'up' : 'down',
+      details: status || 'unknown',
+    };
+  } catch {
+    return { name, status: 'down', details: 'container not found' };
+  }
+}
+
 export async function GET() {
   const checks: ServiceCheck[] = [];
 
-  // Internal services
-  const [missionControl, gateway] = await Promise.all([
-    checkSystemdService('mission-control'),
-    checkSystemdService('openclaw-gateway'),
+  // Core Mission Control path
+  const [missionControl, localHttp, traefik, proxy] = await Promise.all([
+    checkPm2Service('livri-mission-control'),
+    checkUrl('http://127.0.0.1:3001/login', 3000),
+    checkDockerContainer('traefik-traefik-1'),
+    checkDockerContainer('livri-mission-control-proxy-mission-control-proxy-1'),
   ]);
-  checks.push({ ...missionControl, name: 'Mission Control' });
-  checks.push({ ...gateway, name: 'OpenClaw Gateway' });
 
-  // PM2 services
-  const pm2Services = ['classvault', 'content-vault', 'brain'];
-  const pm2Checks = await Promise.all(pm2Services.map(checkPm2Service));
-  checks.push(...pm2Checks);
+  checks.push({ ...missionControl, name: 'Mission Control PM2' });
+  checks.push({
+    name: 'Mission Control HTTP',
+    status: localHttp.status,
+    latency: localHttp.latency,
+    url: 'http://127.0.0.1:3001/login',
+  });
+  checks.push({ ...traefik, name: 'Traefik HTTPS Proxy' });
+  checks.push({ ...proxy, name: 'Livri Domain Proxy' });
 
   // External URLs
   const urlChecks = await Promise.all([
-    checkUrl('https://tenacitas.cazaustre.dev'),
     checkUrl('https://api.anthropic.com', 3000),
   ]);
 
   checks.push({
-    name: 'tenacitas.cazaustre.dev',
-    status: urlChecks[0].status,
-    latency: urlChecks[0].latency,
-    url: 'https://tenacitas.cazaustre.dev',
-  });
-
-  checks.push({
     name: 'Anthropic API',
-    status: urlChecks[1].status === 'up' || (urlChecks[1] as { httpCode?: number }).httpCode === 401 ? 'up' : urlChecks[1].status,
-    latency: urlChecks[1].latency,
+    status: urlChecks[0].status === 'up' || (urlChecks[0] as { httpCode?: number }).httpCode === 401 ? 'up' : urlChecks[0].status,
+    latency: urlChecks[0].latency,
     url: 'https://api.anthropic.com',
-    details: urlChecks[1].status === 'up' || (urlChecks[1] as { httpCode?: number }).httpCode === 401 ? 'reachable' : 'unreachable',
+    details: urlChecks[0].status === 'up' || (urlChecks[0] as { httpCode?: number }).httpCode === 401 ? 'reachable' : 'unreachable',
   });
 
   // Overall status

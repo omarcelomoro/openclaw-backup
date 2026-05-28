@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { readFile, stat } from "fs/promises";
 import path from "path";
+import { decideFileAccess } from "@/lib/file-access-policy";
 
 const ALLOWED_PREFIXES = [
   (process.env.OPENCLAW_WORKSPACE || "/root/.openclaw/workspace") + "/",
@@ -23,9 +24,16 @@ export async function GET(
   const filePath = "/" + segments.join("/");
   const resolved = path.resolve(filePath);
 
-  // Security: only allowed prefixes
-  if (!ALLOWED_PREFIXES.some((p) => resolved.startsWith(p))) {
+  const allowedPrefix = ALLOWED_PREFIXES.find((p) => resolved.startsWith(p));
+  if (!allowedPrefix) {
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  }
+
+  const basePath = allowedPrefix.replace(/\/$/, "");
+  const relativePath = path.relative(basePath, resolved);
+  const decision = decideFileAccess(basePath, relativePath);
+  if (!decision.allowed) {
+    return NextResponse.json({ error: decision.reason }, { status: decision.status });
   }
 
   // Security: only image extensions

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { promises as fs } from 'fs';
 import path from 'path';
 import { logActivity } from '@/lib/activities-db';
+import { decideFileAccess } from '@/lib/file-access-policy';
 
 const OPENCLAW_DIR = process.env.OPENCLAW_DIR || '/root/.openclaw';
 
@@ -30,11 +31,12 @@ export async function DELETE(request: NextRequest) {
       return NextResponse.json({ error: 'Unknown workspace' }, { status: 400 });
     }
 
-    const fullPath = path.resolve(base, filePath);
-    if (!fullPath.startsWith(base)) {
-      return NextResponse.json({ error: 'Invalid path' }, { status: 400 });
+    const decision = decideFileAccess(base, filePath);
+    if (!decision.allowed) {
+      return NextResponse.json({ error: decision.reason }, { status: decision.status });
     }
 
+    const fullPath = decision.fullPath;
     const filename = path.basename(fullPath);
     if (PROTECTED.includes(filename)) {
       return NextResponse.json({ error: `Cannot delete protected file: ${filename}` }, { status: 403 });

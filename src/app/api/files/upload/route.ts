@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { promises as fs } from 'fs';
 import path from 'path';
 import { logActivity } from '@/lib/activities-db';
+import { decideFileAccess } from '@/lib/file-access-policy';
 
 const OPENCLAW_DIR = process.env.OPENCLAW_DIR || '/root/.openclaw';
 
@@ -9,14 +10,6 @@ const WORKSPACE_MAP: Record<string, string> = {
   workspace: path.join(OPENCLAW_DIR, 'workspace'),
   'mission-control': path.join(OPENCLAW_DIR, 'workspace', 'mission-control'),
 };
-
-function resolvePath(workspace: string, filePath: string): string | null {
-  const base = WORKSPACE_MAP[workspace];
-  if (!base) return null;
-  const full = path.resolve(base, filePath);
-  if (!full.startsWith(base)) return null; // path traversal check
-  return full;
-}
 
 export async function POST(request: NextRequest) {
   try {
@@ -38,21 +31,19 @@ export async function POST(request: NextRequest) {
 
     for (const file of files) {
       const sanitizedName = path.basename(file.name);
-      const targetDir = path.resolve(base, dirPath);
-      if (!targetDir.startsWith(base)) {
-        continue; // skip unsafe
-      }
+      const relativeTarget = dirPath ? path.join(dirPath, sanitizedName) : sanitizedName;
+      const decision = decideFileAccess(base, relativeTarget);
+      if (!decision.allowed) continue;
 
-      await fs.mkdir(targetDir, { recursive: true });
-      const targetPath = path.join(targetDir, sanitizedName);
+      await fs.mkdir(path.dirname(decision.fullPath), { recursive: true });
 
       const buffer = Buffer.from(await file.arrayBuffer());
-      await fs.writeFile(targetPath, buffer);
+      await fs.writeFile(decision.fullPath, buffer);
 
       results.push({
         name: sanitizedName,
         size: buffer.length,
-        path: dirPath ? `${dirPath}/${sanitizedName}` : sanitizedName,
+        path: decision.relativePath,
       });
     }
 

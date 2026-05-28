@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { promises as fs } from "fs";
 import path from "path";
+import { decideFileAccess } from "@/lib/file-access-policy";
 
 const OPENCLAW_DIR = process.env.OPENCLAW_DIR || "/root/.openclaw";
 
@@ -32,18 +33,16 @@ export async function GET(request: NextRequest) {
       );
     }
     
-    // Normalize and validate path to prevent directory traversal
-    const normalizedPath = path.normalize(relativePath).replace(/^(\.\.[\/\\])+/, "");
-    const fullPath = path.join(BASE_PATH, normalizedPath);
-    
-    // Ensure the path is within BASE_PATH
-    if (!fullPath.startsWith(BASE_PATH)) {
+    const decision = decideFileAccess(BASE_PATH, relativePath);
+    if (!decision.allowed) {
       return NextResponse.json(
-        { error: "Access denied: Path outside workspace" },
-        { status: 403 }
+        { error: decision.reason },
+        { status: decision.status }
       );
     }
 
+    const normalizedPath = decision.relativePath;
+    const fullPath = decision.fullPath;
     const stats = await fs.stat(fullPath);
 
     // Serve raw file (for images etc.)
@@ -94,6 +93,10 @@ export async function GET(request: NextRequest) {
       const items: FileEntry[] = await Promise.all(
         entries
           .filter((entry) => !entry.name.startsWith(".")) // Hide hidden files
+          .filter((entry) => {
+            const entryPath = path.join(normalizedPath, entry.name);
+            return decideFileAccess(BASE_PATH, entryPath).allowed;
+          })
           .map(async (entry) => {
             const entryPath = path.join(fullPath, entry.name);
             const entryStats = await fs.stat(entryPath).catch(() => null);

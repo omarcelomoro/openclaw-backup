@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { promises as fs } from 'fs';
 import path from 'path';
+import { decideFileAccess } from '@/lib/file-access-policy';
 
 const OPENCLAW_DIR = process.env.OPENCLAW_DIR || '/root/.openclaw';
 
@@ -23,14 +24,13 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Unknown workspace' }, { status: 400 });
     }
 
-    const targetPath = name
-      ? path.resolve(base, dirPath || '', name)
-      : path.resolve(base, dirPath);
-
-    if (!targetPath.startsWith(base)) {
-      return NextResponse.json({ error: 'Invalid path' }, { status: 400 });
+    const relativePath = name ? path.join(dirPath || '', name) : dirPath;
+    const decision = decideFileAccess(base, relativePath);
+    if (!decision.allowed) {
+      return NextResponse.json({ error: decision.reason }, { status: decision.status });
     }
 
+    const targetPath = decision.fullPath;
     await fs.mkdir(targetPath, { recursive: true });
 
     return NextResponse.json({ success: true, path: path.relative(base, targetPath) });
