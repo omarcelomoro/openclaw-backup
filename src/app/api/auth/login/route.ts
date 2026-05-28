@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import bcrypt from "bcryptjs";
 import type { NextRequest } from "next/server";
 
 // Simple in-memory rate limiter (per-IP, resets on server restart)
@@ -87,7 +88,12 @@ export async function POST(request: NextRequest) {
 
   const { password } = await request.json();
 
-  if (password === process.env.ADMIN_PASSWORD) {
+  const storedPassword = process.env.ADMIN_PASSWORD || "";
+  const isValid = storedPassword.startsWith("$2b$") || storedPassword.startsWith("$2a$")
+    ? await bcrypt.compare(password, storedPassword)
+    : password === storedPassword;
+
+  if (isValid) {
     clearAttempts(ip); // Reset on success
 
     const response = NextResponse.json({ success: true });

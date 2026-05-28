@@ -59,7 +59,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const validStatuses = ['success', 'error', 'pending', 'running'];
+    const validStatuses = ['success', 'error', 'pending', 'running', 'warning', 'blocked'];
     if (!validStatuses.includes(body.status)) {
       return NextResponse.json(
         { error: `Invalid status. Must be one of: ${validStatuses.join(', ')}` },

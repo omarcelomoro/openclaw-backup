@@ -27,7 +27,7 @@ export type ActivityType =
   | 'tool_call'
   | 'agent_action';
 
-export type ActivityStatus = 'success' | 'error' | 'pending' | 'running';
+export type ActivityStatus = 'success' | 'error' | 'pending' | 'running' | 'warning' | 'blocked';
 
 export interface Activity {
   id: string;
