@@ -97,18 +97,23 @@ export async function GET() {
   checks.push({ ...proxy, name: 'Livri Domain Proxy' });
 
   const missionControlHealth = await getMissionControlHealth();
-  checks.push({
-    name: 'Mission Control Supabase',
-    status: missionControlHealth.status,
-    details: missionControlHealth.connected
-      ? 'connected'
-      : missionControlHealth.configured
-        ? 'Supabase configured but unreachable'
-        : 'Supabase envs missing',
-    impact: missionControlHealth.connected ? undefined : 'Kanban, Content HQ, research, metrics and feedback loop stay without confirmed persistent Supabase storage',
-    recommendedAction: missionControlHealth.recommendedAction,
-    critical: false,
-  });
+  if (missionControlHealth.configured || missionControlHealth.connected) {
+    checks.push({
+      name: "Mission Control Supabase",
+      status: missionControlHealth.status,
+      details: missionControlHealth.connected ? "connected" : "configurado mas inalcancavel",
+      impact: missionControlHealth.connected ? undefined : "Metricas sem armazenamento Supabase",
+      recommendedAction: missionControlHealth.recommendedAction,
+      critical: false,
+    });
+  } else {
+    checks.push({
+      name: "Mission Control Supabase",
+      status: "up",
+      details: "nao configurado (integracao opcional)",
+      critical: false,
+    });
+  }
 
   // External URLs
   const urlChecks = await Promise.all([
