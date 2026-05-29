@@ -63,7 +63,29 @@ Tambem nao entra no MVP:
 4. **Menos abas, mais decisao:** cada tela deve ajudar Marcelo a entender ou agir.
 5. **Sem secrets no browser:** o painel nao deve expor `.env`, chaves, senhas, tokens ou credenciais.
 
-## 7. MVP Recomendado
+## 7. V1 Recomendado
+
+### 7.0 Escopo V1
+
+**V1 funcional, com backend + front real:**
+- Escritorio 2D em pixel art;
+- agent status;
+- crons;
+- system monitor;
+- file browser com seguranca;
+- terminal com allowlist restrito;
+- usage/costs tracking;
+- memory search;
+- login.
+
+**V1 vitrine, com front pronto e backend mock/basico:**
+- sessions viewer;
+- reports viewer;
+- notifications;
+- git dashboard;
+- analytics heatmap.
+
+Decisao de produto: `usage/costs tracking` e `memory search` fazem parte da V1 funcional. Os demais modulos podem aparecer como vitrine desde que renderizem com dados de exemplo, sem crashar e sem prometer automacao real que ainda nao existe.
 
 ### 7.1 Health & Infra
 
@@ -130,13 +152,48 @@ Documentar:
 Critério de aceite:
 - qualquer agente consegue diagnosticar o Mission Control sem depender da memoria da conversa.
 
+### 7.6 Usage/Costs Tracking
+
+Mostrar custo e uso real de agentes/modelos/providers:
+- custo total do dia e tendencia recente;
+- breakdown por agente;
+- breakdown por modelo/provider;
+- tokens de entrada/saida quando disponiveis;
+- alerta de gasto anormal ou ausencia de dados.
+
+Critério de aceite:
+- dashboard mostra custo real quando houver dados e estado explicito quando nao houver.
+- API de custos nao quebra o painel se a fonte estiver vazia ou indisponivel.
+
+### 7.7 Memory Search
+
+Permitir busca operacional na memoria autorizada:
+- busca em arquivos de memoria e projetos permitidos;
+- filtros simples por termo, data e tipo de arquivo;
+- resultado com caminho, trecho curto e data;
+- sem expor secrets, credenciais ou arquivos fora da allowlist.
+
+Critério de aceite:
+- Marcelo/Livri conseguem localizar contexto relevante sem abrir arquivo por arquivo.
+- busca respeita a mesma policy de seguranca do file browser.
+
+### 7.8 Branding Visual
+
+Tema aprovado: **Opcao B - Amora branded**.
+
+Direcao visual:
+- cores roxo/uva como identidade principal;
+- gradientes com parcimonia;
+- logo/assinatura customizada;
+- escritorio pixel art como primeiro sinal visual;
+- manter legibilidade e densidade operacional, sem virar painel decorativo.
+
 ## 8. Versao 2
 
 Depois do MVP:
 - cron manager mais completo;
 - painel de sessoes com filtros melhores;
-- custos por modelo/provider;
-- browser de memoria com edicao segura;
+- browser de memoria com edicao segura avancada;
 - busca global com highlights;
 - terminal somente leitura mais forte;
 - quick actions com confirmacao, escopo e auditoria;

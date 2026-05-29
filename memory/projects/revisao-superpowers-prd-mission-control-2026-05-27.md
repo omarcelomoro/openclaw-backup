@@ -46,6 +46,16 @@ Plano dividido em 8 blocos:
 
 O PRD esta util e bem direcionado. Ele evita o erro de transformar o Mission Control em painel bonito sem confiabilidade. A prioridade correta e seguranca + diagnostico + runbook.
 
+## Decisao Posterior - 2026-05-28
+
+Marcelo aprovou a **Opcao B - Amora branded** para o branding visual do Mission Control.
+
+Escopo confirmado:
+- `usage/costs tracking` entra na V1 funcional.
+- `memory search` entra na V1 funcional.
+- sessions viewer, reports viewer, notifications, git dashboard e analytics heatmap ficam como vitrine com front pronto e backend mock/basico.
+- recursos mais completos dessas areas ficam como nice to have/backlog.
+
 Proxima execucao recomendada:
 1. implementar Task 0 e Task 1;
 2. validar bloqueio de `.env` via API;

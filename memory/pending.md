@@ -18,9 +18,10 @@
 
 ## Fila de execução — Mission Control (ordem)
 - [x] **1. HTTPS com Traefik** — `livri.leevrecorretora.com.br` aponta para a VPS `187.77.247.207`; Traefik publica HTTPS e repassa para Mission Control na porta 3001 via proxy local
-- [ ] **2. Montar PRD completo** do Mission Control com fixes e plano de deploy para nossa estrutura
-- [ ] **3. Instalar superpowers** do repo `https://github.com/omarcelomoro/superpowers`
-- [ ] **4. Usar brainstorm & writing-plans do superpowers** para revisar o PRD do Mission Control e trazer resultados
+- [x] **2. Montar PRD completo** do Mission Control com fixes e plano de deploy para nossa estrutura — ver `memory/projects/prd-mission-control-2026-05-27.md`
+- [x] **3. Instalar superpowers** do repo `https://github.com/omarcelomoro/superpowers`
+- [x] **4. Usar brainstorm & writing-plans do superpowers** para revisar o PRD do Mission Control e trazer resultados — ver `memory/projects/revisao-superpowers-prd-mission-control-2026-05-27.md`
+- [ ] **5. Implementar V1 funcional atualizada** — Amora branded, escritorio pixel art, agent status, crons, system monitor, file browser seguro, terminal allowlist, usage/costs, memory search e login
 
 ## Depois / estrutural
 - [ ] Consolidar mapas das ferramentas principais da operação
