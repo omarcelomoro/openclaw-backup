@@ -6,6 +6,7 @@ import { NextResponse } from 'next/server';
 import { exec } from 'child_process';
 import { promisify } from 'util';
 import { aggregateHealthStatus } from '@/lib/health-status';
+import { getMissionControlHealth } from '@/lib/mission-control-health';
 
 const execAsync = promisify(exec);
 
@@ -94,6 +95,20 @@ export async function GET() {
   });
   checks.push({ ...traefik, name: 'Traefik HTTPS Proxy' });
   checks.push({ ...proxy, name: 'Livri Domain Proxy' });
+
+  const missionControlHealth = await getMissionControlHealth();
+  checks.push({
+    name: 'Mission Control Supabase',
+    status: missionControlHealth.status,
+    details: missionControlHealth.connected
+      ? 'connected'
+      : missionControlHealth.configured
+        ? 'Supabase configured but unreachable'
+        : 'Supabase envs missing',
+    impact: missionControlHealth.connected ? undefined : 'Kanban, Content HQ, research, metrics and feedback loop stay without confirmed persistent Supabase storage',
+    recommendedAction: missionControlHealth.recommendedAction,
+    critical: false,
+  });
 
   // External URLs
   const urlChecks = await Promise.all([

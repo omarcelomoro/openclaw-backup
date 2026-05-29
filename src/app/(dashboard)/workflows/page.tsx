@@ -18,368 +18,143 @@ const WORKFLOWS: Workflow[] = [
     id: "social-radar",
     emoji: "🔭",
     name: "Social Radar",
-    description: "Monitoriza menciones, oportunidades de colaboración y conversaciones relevantes en redes sociales y foros.",
-    schedule: "9:30h y 17:30h (cada día)",
+    description: "Monitora menções, oportunidades de colaboração e conversas relevantes nas redes sociais e fóruns.",
+    schedule: "9:30h e 17:30h (todo dia)",
     trigger: "cron",
     status: "active",
     steps: [
-      `Busca menciones de ${BRANDING.twitterHandle} en Twitter/X, LinkedIn e Instagram`,
-      "Revisa hilos de Reddit en r/webdev, r/javascript, r/learnprogramming",
-      `Detecta oportunidades de colaboración y collabs entrantes (${BRANDING.ownerCollabEmail})`,
-      "Monitoriza aprendiendo.dev en conversaciones y menciones",
-      "Envía resumen por Telegram si hay algo relevante",
+      `Busca menções de ${BRANDING.twitterHandle} no Twitter/X, LinkedIn e Instagram`,
+      "Revisa threads do Reddit em r/empreendedorismo, r/financas, r/brasil",
+      `Detecta oportunidades de colaboração e parcerias (${BRANDING.ownerCollabEmail})`,
+      "Monitora conversas relevantes sobre seguros e mercado financeiro",
+      "Envia resumo por Telegram se houver algo relevante",
     ],
   },
   {
     id: "noticias-ia",
     emoji: "📰",
-    name: "Noticias IA y Web",
-    description: "Resume las noticias más relevantes de IA y desarrollo web del timeline de Twitter para arrancar el día informado.",
-    schedule: "7:45h (cada día)",
+    name: "Notícias IA e Web",
+    description: "Resume as notícias mais relevantes de IA e mercado financeiro do dia para começar informado.",
+    schedule: "7:45h (todo dia)",
     trigger: "cron",
     status: "active",
     steps: [
-      "Lee el timeline de Twitter/X via bird CLI",
-      "Filtra noticias de IA, web dev, arquitectura y herramientas dev",
-      "Selecciona 5-7 noticias más relevantes para el nicho de Carlos",
-      "Genera resumen estructurado con enlace y contexto",
-      "Envía digest por Telegram",
+      "Lê o timeline do Twitter/X com foco em IA e fintechs",
+      "Filtra notícias de IA, seguros, regulação e mercado financeiro",
+      "Seleciona 5-7 notícias mais relevantes para a Leevre",
+      "Gera resumo estruturado com link e contexto",
+      "Envia digest por Telegram",
     ],
   },
   {
     id: "trend-monitor",
     emoji: "🔥",
-    name: "Trend Monitor",
-    description: "Radar de tendencias urgentes en el nicho tech. Detecta temas virales antes de que exploten para aprovechar la ola de contenido.",
-    schedule: "7h, 10h, 15h y 20h (cada día)",
+    name: "Monitor de Tendências",
+    description: "Radar de tendências urgentes no nicho de seguros e finanças. Detecta temas virais antes de explodirem.",
+    schedule: "7h, 10h, 15h e 20h (todo dia)",
     trigger: "cron",
     status: "active",
     steps: [
-      "Monitoriza trending topics en Twitter/X relacionados con tech y programación",
-      "Busca en Hacker News, dev.to y GitHub Trending",
-      "Evalúa si el trend es relevante para el canal de Carlos",
-      "Si detecta algo urgente, notifica inmediatamente con contexto",
-      "Sugiere ángulo de contenido si el trend tiene potencial",
+      "Monitora trending topics no Twitter/X relacionados com seguros e finanças",
+      "Busca no Hacker News, InfoMoney e Valor Econômico",
+      "Avalia se o trend é relevante para o canal da Leevre",
+      "Se detectar algo urgente, notifica imediatamente com contexto",
+      "Sugere ângulo de conteúdo se o trend tiver potencial",
     ],
   },
   {
     id: "daily-linkedin",
     emoji: "📊",
-    name: "Daily LinkedIn Brief",
-    description: "Genera el post de LinkedIn del día basado en las noticias más relevantes de Hacker News, dev.to y la web tech.",
-    schedule: "9h (cada día)",
+    name: "LinkedIn Diário",
+    description: "Gera o post de LinkedIn do dia baseado nas notícias mais relevantes de seguros, finanças e IA.",
+    schedule: "9h (todo dia)",
     trigger: "cron",
     status: "active",
     steps: [
-      "Recopila top posts de Hacker News (front page tech/dev)",
-      "Revisa trending en dev.to y artículos destacados",
-      "Selecciona tema con mayor potencial de engagement para la audiencia de Carlos",
-      "Redacta post de LinkedIn en la voz de Carlos (profesional-cercano, sin emojis ni hashtags)",
-      "Envía borrador por Telegram para revisión y publicación",
+      "Coleta top posts do dia sobre seguros e finanças",
+      "Revisa trending no LinkedIn e artigos destacados",
+      "Seleciona tema com maior potencial de engajamento para a audiência da Leevre",
+      "Redige post de LinkedIn na voz de Marcelo (profissional, direto, sem hashtags excessivos)",
+      "Envia rascunho por Telegram para revisão e publicação",
     ],
   },
   {
-    id: "newsletter-digest",
-    emoji: "📬",
-    name: "Newsletter Digest",
-    description: "Digest curado de las newsletters del día. Consolida lo mejor de las suscripciones de Carlos en un resumen accionable.",
-    schedule: "20h (cada día)",
+    id: "backup-diario",
+    emoji: "💾",
+    name: "Backup Diário",
+    description: "Realiza backup automático do workspace OpenClaw e banco de dados de atividades.",
+    schedule: "3h (todo dia)",
     trigger: "cron",
     status: "active",
     steps: [
-      "Accede a Gmail y busca newsletters recibidas en el día",
-      "Filtra por remitentes relevantes (tech, IA, productividad, inversiones)",
-      "Extrae los puntos clave de cada newsletter",
-      "Genera digest estructurado por categorías",
-      "Envía resumen por Telegram",
-    ],
-  },
-  {
-    id: "email-categorization",
-    emoji: "📧",
-    name: "Email Categorization",
-    description: "Categoriza y resume los emails del día para que Carlos empiece la jornada sin inbox anxiety.",
-    schedule: "7:45h (cada día)",
-    trigger: "cron",
-    status: "active",
-    steps: [
-      "Accede a Gmail y lee emails no leídos del día",
-      "Categoriza: urgente / colabs / facturas / universidad / newsletters / otros",
-      "Resumen de cada categoría con acción recomendada",
-      "Detecta emails de clientes con facturas pendientes (>90 días)",
-      "Envía resumen estructurado por Telegram",
-    ],
-  },
-  {
-    id: "weekly-newsletter",
-    emoji: "📅",
-    name: "Weekly Newsletter",
-    description: "Recapitulación semanal automática de los tweets y posts de LinkedIn para usar como base de la newsletter.",
-    schedule: "Domingos 18h",
-    trigger: "cron",
-    status: "active",
-    steps: [
-      `Recopila tweets de la semana (${BRANDING.twitterHandle} via bird CLI)`,
-      "Recopila posts publicados en LinkedIn",
-      "Organiza por temas y relevancia",
-      "Genera borrador de recapitulación semanal en tono newsletter",
-      "Envía por Telegram para revisión antes de publicar",
-    ],
-  },
-  {
-    id: "advisory-board",
-    emoji: "🏛️",
-    name: "Advisory Board",
-    description: "7 asesores IA con personalidades y memorias propias. Consulta a cualquier advisor o convoca al board completo.",
-    schedule: "Bajo demanda",
-    trigger: "demand",
-    status: "active",
-    steps: [
-      "Carlos envía /cfo, /cmo, /cto, /legal, /growth, /coach o /producto",
-      "Tenacitas carga el skill advisory-board/SKILL.md",
-      "Lee el archivo de memoria del advisor correspondiente (memory/advisors/)",
-      "Responde en la voz y personalidad del advisor con contexto de Carlos",
-      "Actualiza el archivo de memoria con lo aprendido en la consulta",
-      "/board convoca los 7 advisors en secuencia y compila un board meeting completo",
-    ],
-  },
-  {
-    id: "git-backup",
-    emoji: "🔄",
-    name: "Git Backup",
-    description: "Auto-commit y push del workspace cada 4 horas para garantizar que nada se pierde.",
-    schedule: "Cada 4h",
-    trigger: "cron",
-    status: "active",
-    steps: [
-      "Comprueba si hay cambios en el workspace de Tenacitas",
-      "Si hay cambios: git add -A",
-      "Genera mensaje de commit automático con timestamp y resumen de cambios",
-      "git push al repositorio remoto",
-      "Silencioso si no hay cambios — solo notifica si hay error",
-    ],
-  },
-  {
-    id: "nightly-evolution",
-    emoji: "🌙",
-    name: "Nightly Evolution",
-    description: "Sesión autónoma nocturna que implementa mejoras en Mission Control según el ROADMAP o inventa features nuevas útiles.",
-    schedule: "3h (cada noche)",
-    trigger: "cron",
-    status: "active",
-    steps: [
-      "Lee ROADMAP.md de Mission Control para seleccionar la siguiente feature",
-      "Si no hay features claras, analiza el estado actual e inventa algo útil",
-      "Implementa la feature completa (código, tests si aplica, UI)",
-      "Verifica que el build de Next.js no falla",
-      "Notifica a Carlos por Telegram con el resumen de lo implementado",
+      "Compacta workspace do OpenClaw",
+      "Faz backup do banco de dados SQLite de atividades",
+      "Salva em /root/backups com timestamp",
+      "Remove backups com mais de 7 dias",
+      "Registra evento no activity log",
     ],
   },
 ];
 
-function StatusBadge({ status }: { status: "active" | "inactive" }) {
-  return (
-    <div style={{ display: "flex", alignItems: "center", gap: "5px" }}>
-      <div style={{
-        width: "6px",
-        height: "6px",
-        borderRadius: "50%",
-        backgroundColor: status === "active" ? "var(--positive)" : "var(--text-muted)",
-      }} />
-      <span style={{
-        fontFamily: "var(--font-body)",
-        fontSize: "10px",
-        fontWeight: 600,
-        color: status === "active" ? "var(--positive)" : "var(--text-muted)",
-        textTransform: "uppercase",
-        letterSpacing: "0.5px",
-      }}>
-        {status === "active" ? "Activo" : "Inactivo"}
-      </span>
-    </div>
-  );
-}
+const STATUS_COLORS = {
+  active: { bg: "rgba(124,58,237,0.1)", text: "#8B5CF6", label: "Ativo" },
+  inactive: { bg: "rgba(107,114,128,0.1)", text: "#6B7280", label: "Inativo" },
+};
 
-function TriggerBadge({ trigger }: { trigger: "cron" | "demand" }) {
-  return (
-    <div style={{
-      padding: "2px 7px",
-      backgroundColor: trigger === "cron"
-        ? "rgba(59, 130, 246, 0.12)"
-        : "rgba(168, 85, 247, 0.12)",
-      border: `1px solid ${trigger === "cron" ? "rgba(59, 130, 246, 0.25)" : "rgba(168, 85, 247, 0.25)"}`,
-      borderRadius: "5px",
-      fontFamily: "var(--font-body)",
-      fontSize: "10px",
-      fontWeight: 600,
-      color: trigger === "cron" ? "#60a5fa" : "var(--accent)",
-      letterSpacing: "0.4px",
-      textTransform: "uppercase" as const,
-    }}>
-      {trigger === "cron" ? "⏱ Cron" : "⚡ Demanda"}
-    </div>
-  );
-}
+const TRIGGER_LABELS = { cron: "Agendado", demand: "Sob Demanda" };
 
 export default function WorkflowsPage() {
   return (
-    <div style={{ padding: "24px" }}>
-      {/* Header */}
-      <div style={{ marginBottom: "32px" }}>
-        <h1 style={{
-          fontFamily: "var(--font-heading)",
-          fontSize: "24px",
-          fontWeight: 700,
-          letterSpacing: "-1px",
-          color: "var(--text-primary)",
-          marginBottom: "4px",
-        }}>
+    <div className="p-6 min-h-screen" style={{ backgroundColor: "var(--background)" }}>
+      <div className="mb-6">
+        <h1 className="text-2xl font-bold" style={{ color: "var(--amora-lavender)", fontFamily: "var(--font-heading)" }}>
           Workflows
         </h1>
-        <p style={{ fontFamily: "var(--font-body)", fontSize: "13px", color: "var(--text-secondary)" }}>
-          {WORKFLOWS.filter(w => w.status === "active").length} flujos activos · {WORKFLOWS.filter(w => w.trigger === "cron").length} crons automáticos · {WORKFLOWS.filter(w => w.trigger === "demand").length} bajo demanda
+        <p className="text-sm mt-1" style={{ color: "var(--text-secondary)" }}>
+          Automações agendadas da Livri — {WORKFLOWS.filter((w) => w.status === "active").length} workflows ativos
         </p>
       </div>
 
-      {/* Stats row */}
-      <div style={{ display: "flex", gap: "12px", marginBottom: "32px", flexWrap: "wrap" }}>
-        {[
-          { label: "Total workflows", value: WORKFLOWS.length, color: "var(--text-primary)" },
-          { label: "Crons activos", value: WORKFLOWS.filter(w => w.trigger === "cron" && w.status === "active").length, color: "#60a5fa" },
-          { label: "Bajo demanda", value: WORKFLOWS.filter(w => w.trigger === "demand").length, color: "var(--accent)" },
-        ].map((stat) => (
-          <div key={stat.label} style={{
-            padding: "16px 20px",
-            backgroundColor: "var(--surface)",
-            border: "1px solid var(--border)",
-            borderRadius: "12px",
-            minWidth: "140px",
-          }}>
-            <div style={{
-              fontFamily: "var(--font-heading)",
-              fontSize: "28px",
-              fontWeight: 700,
-              color: stat.color,
-              letterSpacing: "-1px",
-            }}>
-              {stat.value}
-            </div>
-            <div style={{
-              fontFamily: "var(--font-body)",
-              fontSize: "11px",
-              color: "var(--text-muted)",
-              marginTop: "2px",
-            }}>
-              {stat.label}
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {/* Workflow cards */}
-      <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-        {WORKFLOWS.map((workflow) => (
-          <div key={workflow.id} style={{
-            backgroundColor: "var(--surface)",
-            border: "1px solid var(--border)",
-            borderRadius: "16px",
-            padding: "20px 24px",
-            boxShadow: "0 2px 8px rgba(0,0,0,0.12)",
-          }}>
-            {/* Card header */}
-            <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: "12px", gap: "12px" }}>
-              <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-                <div style={{
-                  width: "40px",
-                  height: "40px",
-                  borderRadius: "10px",
-                  backgroundColor: "var(--surface-elevated)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  fontSize: "20px",
-                  border: "1px solid var(--border-strong)",
-                  flexShrink: 0,
-                }}>
-                  {workflow.emoji}
-                </div>
-                <div>
-                  <h3 style={{
-                    fontFamily: "var(--font-heading)",
-                    fontSize: "16px",
-                    fontWeight: 700,
-                    color: "var(--text-primary)",
-                    letterSpacing: "-0.3px",
-                    marginBottom: "2px",
-                  }}>
-                    {workflow.name}
-                  </h3>
-                  <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                    <TriggerBadge trigger={workflow.trigger} />
-                    <StatusBadge status={workflow.status} />
+      <div className="grid gap-4">
+        {WORKFLOWS.map((workflow) => {
+          const statusStyle = STATUS_COLORS[workflow.status];
+          return (
+            <div
+              key={workflow.id}
+              className="p-5 rounded-xl"
+              style={{ backgroundColor: "var(--surface)", border: "1px solid var(--border)" }}
+            >
+              <div className="flex items-start justify-between mb-3">
+                <div className="flex items-center gap-3">
+                  <span className="text-2xl">{workflow.emoji}</span>
+                  <div>
+                    <h2 className="font-semibold" style={{ color: "var(--text-primary)" }}>{workflow.name}</h2>
+                    <p className="text-xs mt-0.5" style={{ color: "var(--text-muted)" }}>
+                      🕐 {workflow.schedule} · {TRIGGER_LABELS[workflow.trigger]}
+                    </p>
                   </div>
                 </div>
+                <span
+                  className="text-xs px-2 py-1 rounded-full font-medium"
+                  style={{ backgroundColor: statusStyle.bg, color: statusStyle.text }}
+                >
+                  {statusStyle.label}
+                </span>
               </div>
-              {/* Schedule */}
-              <div style={{
-                padding: "6px 12px",
-                backgroundColor: "var(--surface-elevated)",
-                border: "1px solid var(--border)",
-                borderRadius: "8px",
-                fontFamily: "var(--font-body)",
-                fontSize: "11px",
-                color: "var(--text-secondary)",
-                whiteSpace: "nowrap" as const,
-                flexShrink: 0,
-              }}>
-                🕐 {workflow.schedule}
-              </div>
-            </div>
-
-            {/* Description */}
-            <p style={{
-              fontFamily: "var(--font-body)",
-              fontSize: "13px",
-              color: "var(--text-secondary)",
-              lineHeight: "1.6",
-              marginBottom: "16px",
-            }}>
-              {workflow.description}
-            </p>
-
-            {/* Steps */}
-            <div style={{
-              backgroundColor: "var(--surface-elevated)",
-              borderRadius: "10px",
-              padding: "12px 16px",
-              border: "1px solid var(--border)",
-            }}>
-              <div style={{
-                fontFamily: "var(--font-body)",
-                fontSize: "10px",
-                fontWeight: 600,
-                color: "var(--text-muted)",
-                textTransform: "uppercase",
-                letterSpacing: "0.7px",
-                marginBottom: "8px",
-              }}>
-                Pasos
-              </div>
-              <ol style={{ margin: 0, padding: "0 0 0 16px", display: "flex", flexDirection: "column", gap: "4px" }}>
+              <p className="text-sm mb-3" style={{ color: "var(--text-secondary)" }}>{workflow.description}</p>
+              <div className="space-y-1.5">
                 {workflow.steps.map((step, i) => (
-                  <li key={i} style={{
-                    fontFamily: "var(--font-body)",
-                    fontSize: "12px",
-                    color: "var(--text-secondary)",
-                    lineHeight: "1.5",
-                  }}>
-                    {step}
-                  </li>
+                  <div key={i} className="flex items-start gap-2">
+                    <span className="text-xs font-mono mt-0.5" style={{ color: "var(--amora-purple)", minWidth: 16 }}>
+                      {i + 1}.
+                    </span>
+                    <span className="text-xs" style={{ color: "var(--text-secondary)" }}>{step}</span>
+                  </div>
                 ))}
-              </ol>
+              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );

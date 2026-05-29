@@ -25,7 +25,9 @@ export type ActivityType =
   | 'web_search'
   | 'message_sent'
   | 'tool_call'
-  | 'agent_action';
+  | 'agent_action'
+  | 'system'
+  | 'provider';
 
 export type ActivityStatus = 'success' | 'error' | 'pending' | 'running' | 'warning' | 'blocked';
 

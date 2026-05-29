@@ -28,6 +28,8 @@ import {
   GitFork,
   SquareTerminal,
   History,
+  KanbanSquare,
+  BarChart2,
 } from "lucide-react";
 import { getAgentDisplayName } from "@/config/branding";
 
@@ -47,6 +49,8 @@ const navItems = [
   { href: "/cron", label: "Cron Jobs", icon: Timer },
   { href: "/sessions", label: "Sessions", icon: History },
   { href: "/search", label: "Search", icon: Search },
+  { href: "/kanban", label: "Kanban", icon: KanbanSquare },
+  { href: "/metrics", label: "Métricas", icon: BarChart2 },
   { href: "/analytics", label: "Analytics", icon: BarChart3 },
   { href: "/reports", label: "Reports", icon: FileBarChart },
   { href: "/skills", label: "Skills", icon: Puzzle },

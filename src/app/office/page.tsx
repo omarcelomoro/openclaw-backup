@@ -44,10 +44,10 @@ export default function OfficePage() {
     <div className="p-6">
       <div className="mb-4">
         <h1 className="text-2xl font-bold" style={{ color: 'var(--amora-lavender)' }}>
-          Escritorio de Agentes
+          Escritório de Agentes
         </h1>
         <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
-          Visualizacao em tempo real dos agentes em operacao
+          Visualização em tempo real dos agentes em operação
         </p>
       </div>
       <Office2D agents={agents} onAgentClick={handleAgentClick} />

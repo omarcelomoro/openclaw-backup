@@ -1,5 +1,49 @@
 # 🦞 Mission Control - Roadmap
 
+## Prioridade Revisada — 2026-05-29
+> Novo topo aprovado por Marcelo: o Mission Control precisa virar um OS local-first de gestao, conteudo, inteligencia e metricas. O hardening continua necessario, mas agora entra como base de confiabilidade para esses modulos, nao como unica prioridade do V1.
+
+### Fase 1: Infraestrutura Supabase (1-2 dias)
+- [ ] Reativar Supabase ou criar novo projeto
+- [ ] Rodar schema do Mission Control antigo
+- [x] Criar novas tabelas para kanban, conteudo, pesquisa, metricas e feedback loop
+- [x] Criar API routes no Next.js para falar com Supabase
+- [x] Manter login, policy de arquivos/secrets e healthcheck como base minima de seguranca
+
+Entregue em 2026-05-29:
+- Schema versionado em `docs/supabase/mission-control-schema.sql`
+- Rotas `GET/POST/PATCH/DELETE` em `/api/mission-control/{kanban,content,research,metrics,feedback}`
+- Cliente REST server-side via `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY`
+- Healthcheck dedicado em `/api/mission-control/health`, integrado ao `/api/health`
+- Runbook em `docs/supabase/README.md`
+- Teste unitario para resolucao de recursos do Mission Control
+
+### Fase 2: Kanban Board (2-3 dias)
+- [ ] UI Trello-style minimalista
+- [ ] Colunas: Backlog, Doing, Blocked, Review, Done
+- [ ] Cards com tasks, checklist, comments, labels e assignee
+- [ ] Drag-and-drop
+
+### Fase 3: Content HQ (3-4 dias)
+- [ ] Calendario de conteudo
+- [ ] Colunas por rede: LinkedIn, Twitter/X, Instagram, YouTube, Podcast
+- [ ] Drafts & Ideas
+- [ ] Pesquisa de mercado com cron de intel mapeando players
+
+### Fase 4: Metricas Dashboard (3-4 dias)
+- [ ] Social metrics via Apify: seguidores, engajamento e crescimento
+- [ ] SaaS/negocio metrics: MRR, churn, CAC, LTV, Metricas e MGM
+- [ ] Graficos de crescimento e projecao de milestone, incluindo 100k seguidores
+- [ ] Dashboard consolidado
+
+### Fase 5: Integracoes e Feedback Loop (2-3 dias)
+- [ ] Notion sync puxando Second Brain e gestao de projetos
+- [ ] Crons via FLG para conteudo e MGM para dados SaaS, passando por Shared
+- [ ] Feedback loop com agenda, reunioes e entregas do dia
+- [ ] Separar o que vai para Telegram do que fica dashboard-only
+
+---
+
 ## Fase 1: Fundamentos (Semana 1)
 > Mejorar lo que ya existe y añadir datos reales
 
