@@ -5,6 +5,96 @@
 **URL atual:** https://livri.leevrecorretora.com.br  
 **Status:** cockpit interno em evolucao, nao produto final
 
+## 0. Prioridade Revisada - 2026-05-29
+
+Marcelo pediu para revisar o Controle de Missao e colocar no topo a nova direcao capturada nas imagens enviadas em 2026-05-29. A leitura correta e: o Mission Control deve deixar de ser apenas painel tecnico da Livri/OpenClaw e virar o **sistema operacional local-first de gestao, conteudo, inteligencia e metricas**.
+
+### 0.1 O Que Entra Acima
+
+1. **Kanban Trello-style**
+   - UI minimalista dentro do Mission Control novo.
+   - Colunas: `Backlog -> Doing -> Blocked -> Review -> Done`.
+   - Cards com tarefas, checklist, comentarios, labels e responsavel.
+   - Drag-and-drop.
+
+2. **Content HQ**
+   - Calendario de conteudo.
+   - Colunas por rede: LinkedIn, Twitter/X, Instagram, YouTube e Podcast.
+   - Area de drafts e ideias.
+   - Pesquisa de mercado/intel com cron mapeando players.
+
+3. **Metricas Dashboard**
+   - Metricas sociais via Apify: seguidores, engajamento e crescimento.
+   - Metricas SaaS/negocio: MRR, churn, CAC, LTV, Metricas e MGM.
+   - Grafico de crescimento e projecao de milestone, incluindo meta de 100k seguidores.
+   - Dashboard consolidado.
+
+4. **Supabase**
+   - Reativar Supabase ou criar novo projeto.
+   - Decisao registrada: preferencia por Supabase em vez de SQLite pela portabilidade.
+   - Rodar schema do Mission Control antigo e adicionar novas tabelas.
+   - Criar API routes no Mission Control novo para falar com Supabase.
+
+5. **Notion Integration**
+   - Puxar dados do Second Brain e da gestao de projetos.
+   - Migracao gradual: no medio prazo, Second Brain sai do Notion e vem para o Mission Control.
+
+6. **Feedback Loop**
+   - Cruzar agenda, reunioes e entregas do dia.
+   - Mostrar o que foi planejado, o que foi feito, o que ficou bloqueado e o que deve voltar para follow-up.
+
+7. **Delegacao via Bosses**
+   - FLG roda crons de conteudo e passa via Shared.
+   - MGM puxa dados SaaS.
+   - Mission Control consolida o resultado e mostra decisao/acao.
+
+8. **Crons**
+   - Ajustar claramente o que vai para Telegram e o que fica apenas no dashboard.
+   - Telegram deve receber alertas e resumo acionavel, nao tudo.
+
+### 0.2 Plano de Fases Atualizado
+
+**Fase 1 - Infraestrutura (1-2 dias)**
+- Reativar Supabase ou criar novo projeto.
+- Rodar schema do Mission Control antigo e criar novas tabelas.
+- Criar API routes no Mission Control novo usando Next.js para falar com Supabase.
+
+**Fase 2 - Kanban Board (2-3 dias)**
+- Implementar UI Trello-style minimalista.
+- Criar colunas `Backlog`, `Doing`, `Blocked`, `Review`, `Done`.
+- Criar cards com tasks, checklist, comments, labels e assignee.
+- Implementar drag-and-drop.
+
+**Fase 3 - Content HQ (3-4 dias)**
+- Calendario de conteudo.
+- Colunas por rede: LinkedIn, Twitter/X, Instagram, YouTube e Podcast.
+- Secao de Drafts & Ideas.
+- Secao Pesquisa de Mercado com cron de inteligencia.
+
+**Fase 4 - Metricas Dashboard (3-4 dias)**
+- Metricas sociais via Apify.
+- Metricas SaaS: MRR, churn, CAC, LTV, Metricas e MGM.
+- Graficos de crescimento e projecao de milestone.
+- Dashboard consolidado.
+
+**Fase 5 - Integracoes (2-3 dias)**
+- Notion sync puxando Second Brain.
+- Crons via FLG e MGM para Shared e depois Mission Control.
+- Feedback loop com agenda, tarefas e entregas do dia.
+- Separar crons Telegram vs dashboard-only.
+
+### 0.3 Ajuste de Prioridade
+
+O hardening operacional continua obrigatorio, mas deixa de ser o unico eixo do V1. A ordem correta agora e:
+
+1. **Base segura e portavel:** Supabase + policies minimas de arquivo/secret + login.
+2. **Gestao diaria:** Kanban com tarefas reais.
+3. **Conteudo e inteligencia:** Content HQ + pesquisa de mercado.
+4. **Metricas:** social, SaaS/negocio e projecoes.
+5. **Integracoes:** Notion, crons, feedback loop e delegacao por agentes.
+
+Critica de produto: nao transformar isso em painel bonito sem dado real. Cada modulo precisa nascer com um uso operacional claro e um estado honesto quando a integracao ainda nao estiver pronta.
+
 ## 1. Contexto
 
 O Mission Control e o painel interno para dar visibilidade operacional da Livri/OpenClaw. Ele roda no repo `tenacitOS`, com Next.js, React, Tailwind, PM2 e Traefik.

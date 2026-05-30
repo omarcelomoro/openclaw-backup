@@ -21,7 +21,12 @@
 - [x] **2. Montar PRD completo** do Mission Control com fixes e plano de deploy para nossa estrutura — ver `memory/projects/prd-mission-control-2026-05-27.md`
 - [x] **3. Instalar superpowers** do repo `https://github.com/omarcelomoro/superpowers`
 - [x] **4. Usar brainstorm & writing-plans do superpowers** para revisar o PRD do Mission Control e trazer resultados — ver `memory/projects/revisao-superpowers-prd-mission-control-2026-05-27.md`
-- [ ] **5. Implementar V1 funcional atualizada** — Amora branded, escritorio pixel art, agent status, crons, system monitor, file browser seguro, terminal allowlist, usage/costs, memory search e login
+- [x] **5. Revisar PRD com nova direcao do Controle de Missao** — em 2026-05-29, Marcelo pediu para colocar acima: Supabase, Kanban, Content HQ, pesquisa de mercado, metricas, Notion integration, feedback loop, bosses/delegacao e crons Telegram vs dashboard
+- [ ] **6. Fase 1 do Controle de Missao** — parcial: schema novo, API routes, healthcheck Supabase e runbook criados em branch `mission-control-phase1-supabase`; schema aplicado e envs locais configuradas, mas a `SUPABASE_URL` informada ainda nao resolve DNS a partir da VPS (`ENOTFOUND`), entao falta confirmar Project URL/provisionamento e validar persistencia real
+- [ ] **7. Fase 2 do Controle de Missao** — Kanban Trello-style minimalista com Backlog, Doing, Blocked, Review, Done, cards, checklist, comments, labels, assignee e drag-and-drop
+- [ ] **8. Fase 3 do Controle de Missao** — Content HQ com calendario, colunas por rede, drafts/ideas e pesquisa de mercado com cron de intel
+- [ ] **9. Fase 4 do Controle de Missao** — dashboard de metricas sociais, SaaS/negocio, crescimento e milestone
+- [ ] **10. Fase 5 do Controle de Missao** — Notion sync, crons via FLG/MGM, feedback loop e regra Telegram vs dashboard-only
 
 ## Depois / estrutural
 - [ ] Consolidar mapas das ferramentas principais da operação
