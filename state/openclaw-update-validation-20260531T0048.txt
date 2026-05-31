@@ -1,0 +1,10 @@
+started=2026-05-31T00:46:28Z
+pre_restart_version=OpenClaw 2026.5.28 (e932160)
+pre_restart_service=activating
+post_restart_service=active
+post_restart_version=OpenClaw 2026.5.28 (e932160)
+config_validate=Config valid: ~/.openclaw/openclaw.json 
+plugin_tokenjuice=tokenjuice Compacts exec and bash tool results with tokenjuice reducers.  Status: loaded Format: openclaw Source: ~/.openclaw/npm/projects/openclaw-tokenjuice-b4a457cc96/node_modules/@openclaw/tokenjuice/dist/index.js Origin: global Version: 2026.5.28 Shape: non-capability Capability mode: none Legacy before_agent_start: no  
+gateway_health=Gateway Health OK (31ms) Telegram: configured 
+mission_control_pm2=livri-mission-control:online
+finished=2026-05-31T00:46:59Z
