@@ -31,6 +31,13 @@ Usar formato curto:
 - **Decisão prática:** toda mudança de CRM deve nascer de rotina e leitura gerencial clara
 - **Aplicar onde:** HubSpot, follow-up, funil
 
+### [Mission Control] Painel existente precisa virar fonte única de controle
+- **Contexto:** Mission Control já existe no TenacitOS com páginas de métricas, custos, analytics, conteúdo, kanban e health.
+- **O que funcionou:** aproveitar a base já pronta em vez de criar outro painel paralelo.
+- **O que não funcionou:** tentar medir consumo, conteúdo e operação em lugares separados sem um cockpit central.
+- **Decisão prática:** centralizar consumo, métricas sociais e gestão operacional no Mission Control antes de criar novas ferramentas.
+- **Aplicar onde:** Mission Control, conteúdo, custos, dashboards, automações
+
 ### [Memória] Pendência precisa ser tratada como infraestrutura
 - **Contexto:** Marcelo relatou perda de trabalho por esquecimento e tarefas sem conclusão
 - **O que funcionou:** assumir pendências como memória operacional viva

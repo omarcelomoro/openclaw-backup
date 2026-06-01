@@ -27,6 +27,7 @@
 - [ ] **8. Fase 3 do Controle de Missao** — Content HQ com calendario, colunas por rede, drafts/ideas e pesquisa de mercado com cron de intel
 - [ ] **9. Fase 4 do Controle de Missao** — dashboard de metricas sociais, SaaS/negocio, crescimento e milestone
 - [ ] **10. Fase 5 do Controle de Missao** — Notion sync, crons via FLG/MGM, feedback loop e regra Telegram vs dashboard-only
+- [ ] **11. Social connectors** — conectar Instagram, TikTok, YouTube e WhatsApp ao Mission Control com ingestão real de métricas e snapshots por canal
 
 ## Depois / estrutural
 - [ ] Consolidar mapas das ferramentas principais da operação

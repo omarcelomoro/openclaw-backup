@@ -10,3 +10,38 @@ Para garantir a melhor performance e eficiência, estas são as diretrizes para 
     4.  `groq/llama-3.1-70b-versatile`
 -   **Uso de /model:** Sempre respeitar o modelo explicitamente escolhido pelo Marcelo via comando `/model` para a sessão atual.
 -   **Autenticação OpenAI:** Não utilizar API key para modelos `openai/...` se a intenção for o uso de assinatura ChatGPT/Codex OAuth, garantindo a conformidade e uso correto das credenciais.
+
+## Roteamento operacional atual
+
+- **Triagem e navegação:** `anthropic-oauth/claude-haiku`
+  - filtrar demanda
+  - localizar informação
+  - resumir contexto
+  - decidir se vale aprofundar
+
+- **Tarefas simples e repetitivas:** `anthropic-oauth/claude-haiku` ou `openrouter/google/gemini-2.5-flash`
+  - respostas curtas
+  - checklists
+  - extração de pontos
+  - reorganização de conteúdo
+
+- **Tarefas normais:** `openai-codex/gpt-4o`
+  - síntese
+  - documentação
+  - plano de ação
+  - revisão de processo
+
+- **Tarefas complexas:** `openai-codex/gpt-5.5`
+  - arquitetura
+  - estratégia
+  - auditoria profunda
+  - decisões com impacto
+
+## Regra de economia de tokens
+
+- começar pela triagem mais barata possível
+- não repetir a mesma resposta em versões múltiplas sem ganho real
+- comprimir contexto em memória/arquivo, não no chat
+- aprofundar só quando houver valor claro
+- usar template fixo para auditoria, plano e workflow
+- separar triagem de produção
