@@ -7,6 +7,9 @@ Se quiser visão geral antes de navegar, abra também `mapa.md`.
 ## Melhor forma de usar
 Se quiser ir direto ao ponto, abra a área mais próxima do problema que quer resolver.
 
+## Documento central
+- `plano-mestre-workflows-leevre.md` — 8 workflows, checklist, auditoria e cronograma diário
+
 ## Áreas disponíveis
 
 ### HubSpot Consórcio

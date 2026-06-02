@@ -14,6 +14,7 @@ Centralizar documentação operacional que Marcelo consiga abrir rápido, entend
 - `comissao-conciliacao/` — fechamento, conciliação e relatórios
 - `comercial/` — cadência comercial e leitura semanal
 - `conteudo-marketing/` — workflows operacionais de conteúdo e marketing
+- `plano-mestre-workflows-leevre.md` — documento central com 8 workflows, auditoria e cronograma diário
 
 ## Padrão das áreas
 Cada área deve ter:

@@ -11,6 +11,12 @@ Centralizar a documentação operacional da Leevre em uma estrutura que seja fá
 
 ## Áreas atuais
 
+### 0. Plano-Mestre de Workflows
+- **Objetivo:** unificar os workflows centrais da operação em um documento único
+- **Documento:** `plano-mestre-workflows-leevre.md`
+- **Ponto de entrada:** `plano-mestre-workflows-leevre.md`
+- **Status:** pronto para uso operacional
+
 ### 1. HubSpot Consórcio
 - **Objetivo:** estruturar o CRM de consórcio da Leevre
 - **Mapa da área:** `hubspot-consorcio/mapa.md`
