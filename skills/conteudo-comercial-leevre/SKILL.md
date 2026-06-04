@@ -15,6 +15,9 @@ Unificar estratégia, voz e copy para produzir conteúdo comercial que gere clar
 
 Esta skill é a camada orquestradora. Ela decide quando usar a lógica de posicionamento, quando puxar a voz da marca e quando descer para copy final.
 
+## Contexto canônico
+Usar `CONTEXT.md` para manter a linguagem da Leevre consistente entre estratégia, copy e operação. Termos importantes: `conteúdo comercial`, `hook`, `CTA`, `oferta`, `objetivo do cliente`, `carta pretendida`, `parcela desejada`, `renovação`, `sinistro`, `próxima ação` e `Mission Control`.
+
 ## Use quando
 - precisar criar conteúdo com intenção comercial
 - precisar revisar conteúdo para ficar mais alinhado à Leevre

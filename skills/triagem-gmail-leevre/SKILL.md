@@ -15,6 +15,9 @@ Organizar a caixa de entrada da Leevre com foco em prioridade, ação e visibili
 
 A função desta skill é transformar inbox em fila de decisão, não só em lista de mensagens.
 
+## Contexto canônico
+Antes de classificar ou resumir, usar a linguagem de `CONTEXT.md` quando disponível. Em especial: `próxima ação`, `follow-up crítico`, `pendência operacional`, `comissão esperada`, `comissão recebida`, `conciliação`, `renovação`, `sinistro`, `lead ativo` e `temperatura do lead`.
+
 ## Ferramenta base
 Usar `gog` para Gmail.
 

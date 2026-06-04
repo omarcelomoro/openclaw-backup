@@ -8,6 +8,9 @@ description: Concilia comissão esperada versus recebimento bancário da Leevre.
 ## Objetivo
 Transformar o fechamento de comissão da Leevre em processo confiável, rastreável e repetível.
 
+## Contexto canônico
+Usar `CONTEXT.md` como glossário para evitar divergência de termos entre planilha, PDF, relatório e resumo executivo. Termos críticos: `comissão esperada`, `comissão recebida`, `conciliação`, `repasse`, `retenção Leevre`, `divergência` e `pendência operacional`.
+
 ## Entradas esperadas
 - PDFs ou relatórios de comissão por seguradora
 - extrato ou registro de recebimento bancário
