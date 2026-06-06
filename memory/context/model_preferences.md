@@ -45,3 +45,13 @@ Para garantir a melhor performance e eficiência, estas são as diretrizes para 
 - aprofundar só quando houver valor claro
 - usar template fixo para auditoria, plano e workflow
 - separar triagem de produção
+
+## Política fixa para o Grupo Leevre (05/06/2026)
+
+- nos tópicos do Grupo Leevre, a regra padrão fica:
+  - tarefa leve -> modelo leve e econômico
+  - rotina normal -> GPT-4o / GPTMini
+  - tarefa robusta -> GPT-5.5
+  - fallback econômico -> Gemini Flash / OpenRouter
+- essa política deve valer para todos os tópicos atuais e novos do grupo, usando o tópico curinga como cobertura geral
+- quando um tópico tiver papel dedicado, o prompt pode afinar o tom, mas não deve contrariar a lógica de escalonamento de modelos
