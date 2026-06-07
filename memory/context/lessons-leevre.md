@@ -31,6 +31,13 @@ Usar formato curto:
 - **Decisão prática:** toda mudança de CRM deve nascer de rotina e leitura gerencial clara
 - **Aplicar onde:** HubSpot, follow-up, funil
 
+### [Comercial] Separar caça, cultivo e recuperação evita funil misturado
+- **Contexto:** adaptação da estrutura Hunter/Farmer/Closer para a Leevre
+- **O que funcionou:** separar quem capta, quem converte e quem reativa base/indicação/perdidos de call
+- **O que não funcionou:** misturar entrada nova, follow-up morno e recuperação no mesmo comportamento comercial
+- **Decisão prática:** estruturar a Leevre com funções e filas distintas para aquisição, fechamento e reativação, todas com próxima ação obrigatória
+- **Aplicar onde:** pipeline de consórcio, cadência comercial, follow-up, recuperação de leads
+
 ### [Mission Control] Painel existente precisa virar fonte única de controle
 - **Contexto:** Mission Control já existe no TenacitOS com páginas de métricas, custos, analytics, conteúdo, kanban e health.
 - **O que funcionou:** aproveitar a base já pronta em vez de criar outro painel paralelo.
