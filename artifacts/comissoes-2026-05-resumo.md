@@ -7,7 +7,7 @@
 - HDI: 9 linhas, 9 arquivos, liquido total 0.00
 - PORTO SEGURO: 67 linhas, 19 arquivos, liquido total 20218.59
 - YELUM: 9 linhas, 6 arquivos, liquido total 4144.88
-- TOTAL GERAL: 148 linhas, liquido total 69352.34
+- TOTAL GERAL: 170 linhas, 72 arquivos, liquido total 69352.34
 
 ## Arquivos processados
 - [YELUM] demonstrativo_comissoes_143.pdf -> 3 linhas
@@ -82,3 +82,12 @@
 - [PORTO SEGURO] extratoAnalitico31340J_1_1781028154248.pdf -> 5 linhas
 - [PORTO SEGURO] extratoAnalitico31340J_1_1781028149410.pdf -> 5 linhas
 - [PORTO SEGURO] extratoAnalitico31340J_1_1781028143101.pdf -> 6 linhas
+
+## Atualização 2026-06-11 — TOKIO MARINE adicionada
+- TOKIO MARINE: 6 linhas, 6 arquivos, líquido total R$ 1.671,70
+- TOKIO MARINE fica visível no resumo executivo e no painel da planilha, mas os 6 arquivos detalhados ainda não foram incorporados à base linha a linha.
+
+## Observação sobre HDI e Bradesco (zeros confirmados)
+- HDI: cada extrato tem corretagem positiva cancelada por abatimento de igual valor (recuperação comissão apólice 431/093230 - ROSEMBERG COSTA DE BARROS). Líquido real = R$ 0,00.
+- Bradesco: extratos de recuperação de saldo devedor anterior (R$ 54,84/mês abatido de R$ 13.534,91 devidos). Crédito gerado mas sem pagamento líquido. Segurados: Kivia Larissa, José Carlos, Lara Sophia e Victor Hugo Alves Souza Meneses.
+- Marcelo: confirmar se HDI tem outros extratos com valores reais que não chegaram na pasta Drive.
