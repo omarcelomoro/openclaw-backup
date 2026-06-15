@@ -84,8 +84,16 @@
 - [PORTO SEGURO] extratoAnalitico31340J_1_1781028143101.pdf -> 6 linhas
 
 ## Atualização 2026-06-11 — TOKIO MARINE adicionada
-- TOKIO MARINE: 6 linhas, 6 arquivos, líquido total R$ 1.671,70
+- TOKIO MARINE: 18 linhas, 6 arquivos, líquido total R$ 1.671,70
 - TOKIO MARINE fica visível no resumo executivo e no painel da planilha, mas os 6 arquivos detalhados ainda não foram incorporados à base linha a linha.
+
+## Atualização 2026-06-14 — SERVOPA incorporada
+- SERVOPA: 53 linhas, 3 arquivos, líquido total R$ 67.115,38
+- Os PDFs da pasta Servopa foram lidos e entram no consolidado junto com Tokio Marine e as demais seguradoras.
+
+## Atualização 2026-06-14 — consolidado final
+- BASE detalhada com Tokio Marine e Servopa: 241 linhas, 81 arquivos
+- Total geral atualizado: R$ 138.139,42
 
 ## Observação sobre HDI e Bradesco (zeros confirmados)
 - HDI: cada extrato tem corretagem positiva cancelada por abatimento de igual valor (recuperação comissão apólice 431/093230 - ROSEMBERG COSTA DE BARROS). Líquido real = R$ 0,00.

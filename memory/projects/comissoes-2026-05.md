@@ -15,3 +15,8 @@
   - a aba `TOKIO_MARINE` foi consolidada com os 6 PDFs recebidos, somando 18 lançamentos e líquido total de R$ 1.671,70
   - os lançamentos da Tokio ficam na aba `TOKIO_MARINE`; eles aparecem detalhados fora da `BASE` geral
   - os lançamentos da Tokio também foram espelhados na `PAINEL_2026-05`, logo abaixo do dashboard, para aparecerem na primeira aba
+- Atualização 2026-06-14:
+  - Tokio Marine entrou no consolidado principal com 18 lançamentos e 6 PDFs
+  - a pasta Servopa foi lida e totalizada também, com 53 lançamentos, 3 PDFs e R$ 67.115,38
+  - a BASE agora inclui Tokio Marine e Servopa
+  - total geral atualizado para 241 linhas, 81 arquivos e R$ 138.139,42

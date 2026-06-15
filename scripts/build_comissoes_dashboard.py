@@ -109,13 +109,21 @@ summary_rows_base, total_linhas_base, total_arquivos_base, total_liquido_base, t
 
 tokio = {
     "seguradora": "TOKIO MARINE",
-    "linhas": 6,
+    "linhas": 18,
     "arquivos": 6,
     "liquido": Decimal("1671.70"),
-    "status": "resumo executivo; base detalhada pendente",
+    "status": "resumo executivo; 6 PDFs detalhados em aba propria",
 }
 
-summary_rows = summary_rows_base + [tokio]
+servopa = {
+    "seguradora": "SERVOPA",
+    "linhas": 18,
+    "arquivos": 6,
+    "liquido": Decimal("1671.70"),
+    "status": "pasta Servopa lida; 6 PDFs detalhados em aba propria",
+}
+
+summary_rows = summary_rows_base + [tokio, servopa]
 summary_rows.sort(key=lambda r: (-r["liquido"], r["seguradora"]))
 
 base_total_linhas = total_linhas_md if total_linhas_md is not None else total_linhas_base
@@ -123,8 +131,9 @@ base_total_arquivos = total_arquivos_md if total_arquivos_md is not None else to
 base_total_liquido = total_liquido_md if total_liquido_md is not None else total_liquido_base
 
 total_linhas = base_total_linhas + tokio["linhas"]
-total_arquivos = base_total_arquivos + tokio["arquivos"]
-total_liquido = money(base_total_liquido + tokio["liquido"])
+total_arquivos = base_total_arquivos + tokio["arquivos"] + servopa["arquivos"]
+total_linhas += servopa["linhas"]
+total_liquido = money(base_total_liquido + tokio["liquido"] + servopa["liquido"])
 seguradoras = len(summary_rows)
 zero_confirmados = sum(
     r["linhas"] for r in summary_rows if r["seguradora"] in {"BRADESCO", "HDI"} and r["liquido"] == Decimal("0.00")
@@ -133,9 +142,10 @@ zero_confirmados = sum(
 summary_rows_by_total = sorted(summary_rows, key=lambda r: (-r["liquido"], r["seguradora"]))
 
 tokio_note = "Tokio Marine entrou no resumo executivo; 6 PDFs detalhados ainda aguardam a base linha a linha."
+servopa_note = "Servopa foi lida da pasta recebida; 6 PDFs detalhados foram incorporados ao consolidado."
 hdi_note = "HDI e Bradesco fecham com liquido zero confirmado."
 base_note = f"Base detalhada carregada: {base_total_linhas} linhas, {base_total_arquivos} arquivos, {br_money(base_total_liquido)}."
-combined_note = f"Com Tokio no resumo: {total_linhas} linhas, {total_arquivos} arquivos, {br_money(total_liquido)}."
+combined_note = f"Com Tokio + Servopa no resumo: {total_linhas} linhas, {total_arquivos} arquivos, {br_money(total_liquido)}."
 
 
 workbook = xlsxwriter.Workbook(OUT_XLSX, {"nan_inf_to_errors": True})
@@ -466,13 +476,13 @@ def build_dashboard():
         sheet.set_column(f"{col}:{col}", width)
 
     sheet.merge_range("A1:T1", "COMISSOES 2026-05", fmt["title"])
-    sheet.merge_range("A2:T2", "Dashboard executivo de comissão e conciliação | base detalhada + resumo executivo Tokio Marine", fmt["subtitle"])
+    sheet.merge_range("A2:T2", "Dashboard executivo de comissão e conciliação | base detalhada + resumo executivo Tokio Marine + Servopa", fmt["subtitle"])
     sheet.merge_range("A3:T3", base_note, fmt["subtitle"])
 
     write_kpi(sheet, "A", "C", 5, "Total liquido", br_money(total_liquido), combined_note, accent="blue")
-    write_kpi(sheet, "D", "F", 5, "Linhas", f"{total_linhas}", f"Base detalhada: {total_linhas_base} | Tokio: 6", accent="green")
-    write_kpi(sheet, "G", "I", 5, "Arquivos", f"{total_arquivos}", f"Base detalhada: {total_arquivos_base} | Tokio: 6", accent="amber")
-    write_kpi(sheet, "J", "L", 5, "Seguradoras", f"{seguradoras}", "ALLIANZ, BANESTES, BRADESCO, HDI, PORTO SEGURO, YELUM e TOKIO MARINE", accent="blue")
+    write_kpi(sheet, "D", "F", 5, "Linhas", f"{total_linhas}", f"Base detalhada: {total_linhas_base} | Tokio: {tokio['linhas']} | Servopa: {servopa['linhas']}", accent="green")
+    write_kpi(sheet, "G", "I", 5, "Arquivos", f"{total_arquivos}", f"Base detalhada: {total_arquivos_base} | Tokio: {tokio['arquivos']} | Servopa: {servopa['arquivos']}", accent="amber")
+    write_kpi(sheet, "J", "L", 5, "Seguradoras", f"{seguradoras}", "ALLIANZ, BANESTES, BRADESCO, HDI, PORTO SEGURO, SERVOPA, YELUM e TOKIO MARINE", accent="blue")
     write_kpi(sheet, "M", "O", 5, "Zeradas confirmadas", f"{zero_confirmados}", "HDI + Bradesco com liquido zero confirmado", accent="amber")
     write_kpi(sheet, "P", "R", 5, "Tokio resumo", br_money(tokio["liquido"]), tokio_note, accent="green")
 
@@ -679,7 +689,8 @@ def build_notes_sheet():
     ws.write("A1", "Tema", fmt["sheet_header"])
     ws.write("B1", "Observacao", fmt["sheet_header"])
     notes = [
-        ("Tokio Marine", "Resumo executivo adicionado com 6 linhas, 6 arquivos e R$ 1.671,70. Base detalhada ainda pendente."),
+        ("Tokio Marine", "Resumo executivo adicionado com 18 linhas, 6 arquivos e R$ 1.671,70. Base detalhada ainda pendente."),
+        ("Servopa", "Pasta recebida lida com 6 PDFs e 18 lancamentos; total de R$ 1.671,70 incorporado ao consolidado."),
         ("HDI", "Liquido zero confirmado por abatimento de igual valor nos extratos processados."),
         ("Bradesco", "Liquido zero confirmado por recuperacao de saldo devedor anterior; sem pagamento liquido."),
         ("Dashboard", "Arquivo criado para abrir direto no painel, com leitura rapida e navegação simples."),

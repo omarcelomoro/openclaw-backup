@@ -5,3 +5,7 @@
 - **Frentes atuais:** persona, hooks, roteiros, tracking, campanhas, email sequence
 - **Próximo passo:** depois da base operacional, definir tracking mínimo e primeira sequência de email
 - **Bloqueios:** falta de estrutura mínima de medição consolidada
+
+## Nota 2026-06-15
+- A base de `docs/operacao/conteudo-marketing/` está organizada, mas ainda depende de três decisões para sair do papel com consistência: persona mais nítida, tracking mínimo e escolha de um formato/canal principal por ciclo.
+- Sem isso, o risco é acumular workflows bonitos e pouco usados.
