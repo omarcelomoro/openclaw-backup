@@ -20,3 +20,9 @@
   - a pasta Servopa foi lida e totalizada também, com 53 lançamentos, 3 PDFs e R$ 67.115,38
   - a BASE agora inclui Tokio Marine e Servopa
   - total geral atualizado para 241 linhas, 81 arquivos e R$ 138.139,42
+- Atualização 2026-06-15:
+  - corrigido o gerador em `scripts/build_comissoes_dashboard.py` para manter Servopa com 53 lançamentos, 3 PDFs e R$ 67.115,38 em todas as versões derivadas
+  - a nota e o quadro de resumo também foram alinhados para evitar que o placeholder antigo reapareça em novas saídas
+- Atualização 2026-06-15:
+  - ao conciliar com o workbook histórico mensal, a leitura confiável das abas de janeiro a junho precisa usar o fechamento final da aba (`TOTAL LIQUIDO` / `TOTAL A RECEBER`) e não a soma bruta das linhas
+  - as abas mensais têm subtotais e blocos internos de estorno / cartão / meses anteriores, então comparação linha a linha só faz sentido quando o mesmo bloco é identificado

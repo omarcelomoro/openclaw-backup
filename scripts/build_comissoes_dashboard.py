@@ -117,10 +117,10 @@ tokio = {
 
 servopa = {
     "seguradora": "SERVOPA",
-    "linhas": 18,
-    "arquivos": 6,
-    "liquido": Decimal("1671.70"),
-    "status": "pasta Servopa lida; 6 PDFs detalhados em aba propria",
+    "linhas": 53,
+    "arquivos": 3,
+    "liquido": Decimal("67115.38"),
+    "status": "pasta Servopa lida; 3 PDFs detalhados em aba propria",
 }
 
 summary_rows = summary_rows_base + [tokio, servopa]
@@ -142,7 +142,7 @@ zero_confirmados = sum(
 summary_rows_by_total = sorted(summary_rows, key=lambda r: (-r["liquido"], r["seguradora"]))
 
 tokio_note = "Tokio Marine entrou no resumo executivo; 6 PDFs detalhados ainda aguardam a base linha a linha."
-servopa_note = "Servopa foi lida da pasta recebida; 6 PDFs detalhados foram incorporados ao consolidado."
+servopa_note = "Servopa foi lida da pasta recebida; 3 PDFs detalhados foram incorporados ao consolidado."
 hdi_note = "HDI e Bradesco fecham com liquido zero confirmado."
 base_note = f"Base detalhada carregada: {base_total_linhas} linhas, {base_total_arquivos} arquivos, {br_money(base_total_liquido)}."
 combined_note = f"Com Tokio + Servopa no resumo: {total_linhas} linhas, {total_arquivos} arquivos, {br_money(total_liquido)}."
@@ -690,7 +690,7 @@ def build_notes_sheet():
     ws.write("B1", "Observacao", fmt["sheet_header"])
     notes = [
         ("Tokio Marine", "Resumo executivo adicionado com 18 linhas, 6 arquivos e R$ 1.671,70. Base detalhada ainda pendente."),
-        ("Servopa", "Pasta recebida lida com 6 PDFs e 18 lancamentos; total de R$ 1.671,70 incorporado ao consolidado."),
+        ("Servopa", "Pasta recebida lida com 3 PDFs e 53 lancamentos; total de R$ 67.115,38 incorporado ao consolidado."),
         ("HDI", "Liquido zero confirmado por abatimento de igual valor nos extratos processados."),
         ("Bradesco", "Liquido zero confirmado por recuperacao de saldo devedor anterior; sem pagamento liquido."),
         ("Dashboard", "Arquivo criado para abrir direto no painel, com leitura rapida e navegação simples."),
