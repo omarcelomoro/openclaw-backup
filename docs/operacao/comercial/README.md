@@ -13,3 +13,5 @@ Centralizar materiais de acompanhamento comercial que ajudem a manter ritmo, cla
 1. `01-rotina-semanal-comercial.md`
 2. `02-fluxo-vendas-pesquisa-prep.md`
 3. `03-resumo-semanal-metricas.md`
+4. `04-triagem-browser-use.md`
+5. `05-iip-quiz-launch.md`

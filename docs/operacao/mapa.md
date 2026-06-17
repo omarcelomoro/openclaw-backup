@@ -41,6 +41,12 @@ Centralizar a documentação operacional da Leevre em uma estrutura que seja fá
 - **Ponto de entrada:** `conteudo-marketing/00-comece-aqui.md`
 - **Status:** documentação inicial organizada
 
+### 5. Ferramentas de Apoio
+- **Objetivo:** ligar workflows operacionais a ferramentas de execução
+- **Task Master:** `../../rotinas/uso-task-master-prd-leevre.md`
+- **Browser Use:** `../../rotinas/workflow-triagem-browser-use-leevre.md`
+- **Status:** pronto para uso em triagem e quebra de PRD
+
 ## Padrão da documentação operacional
 Cada área deve ter:
 - `mapa.md`
@@ -52,6 +58,7 @@ Cada área deve ter:
 - se quiser entrar numa área: abra o `mapa.md` da área
 - se quiser executar rápido: abra o `00-comece-aqui.md`
 - se quiser índice formal: abra o `README.md`
+- se quiser executar com ferramenta: abra a rotina da ferramenta antes de começar
 
 ## Próximos passos naturais
 - evoluir cada frente com casos reais

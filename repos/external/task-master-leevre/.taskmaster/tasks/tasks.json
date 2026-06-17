@@ -1,0 +1,98 @@
+{
+  "metadata": {
+    "projectName": "Leevre Mission Control",
+    "totalTasks": 8,
+    "sourceFile": "scripts/prd.txt",
+    "generatedAt": "2026-06-16T10:18:00Z"
+  },
+  "tasks": [
+    {
+      "id": "1",
+      "title": "Establish Supabase-backed Mission Control foundation",
+      "description": "Set up the portable data foundation for Mission Control with Supabase, schema migration, and API routes.",
+      "status": "pending",
+      "priority": "high",
+      "dependencies": [],
+      "details": "Create or reactivate the Supabase project, define the initial schema for tasks, content, metrics, feedback loop, and logs, then wire Next.js API routes to read/write through a thin data layer. Keep the existing local-first posture, but make Supabase the source of truth for V1 data persistence.",
+      "testStrategy": "Verify the app can read and write a minimal record through the new data layer, schema migrations apply cleanly, and a fresh environment can be brought up from documented steps without manual edits.",
+      "subtasks": []
+    },
+    {
+      "id": "2",
+      "title": "Implement secure access, health, and operational logging",
+      "description": "Build the health/status surface, secure file/memory access controls, and an honest activity log.",
+      "status": "pending",
+      "priority": "high",
+      "dependencies": ["1"],
+      "details": "Add login and access gating, implement allowlist/denylist rules for sensitive files, expose a health endpoint that reports healthy/degraded/critical with a cause, and persist operational events with status, duration, and safe metadata. Include the runbook structure needed for restart, rollback, and certificate checks.",
+      "testStrategy": "Confirm forbidden paths return 403, health states reflect dependency failures, and every logged action records timestamp, status, and source without exposing secrets.",
+      "subtasks": []
+    },
+    {
+      "id": "3",
+      "title": "Ship the Kanban-style daily management board",
+      "description": "Build the Trello-style task board with drag-and-drop and task metadata.",
+      "status": "pending",
+      "priority": "high",
+      "dependencies": ["1", "2"],
+      "details": "Create the columns Backlog, Doing, Blocked, Review, and Done with cards that support checklist items, comments, labels, assignee, and real task state. Keep the UI minimal and operational, not decorative, and make sure moving a card updates the persisted record immediately.",
+      "testStrategy": "Move a card across every column, refresh the page, and confirm the state persists. Validate that blocked and review states remain distinct and that cards render all required metadata.",
+      "subtasks": []
+    },
+    {
+      "id": "4",
+      "title": "Build Content HQ for calendar, drafts, and market intel",
+      "description": "Create the content workspace with planning, drafts, and research lanes.",
+      "status": "pending",
+      "priority": "medium",
+      "dependencies": ["1", "2"],
+      "details": "Implement a calendar view for LinkedIn, X, Instagram, YouTube, and Podcast, plus Drafts & Ideas and a research lane for market intelligence. Leave a clear placeholder for cron-driven research and make it obvious when a source is mock versus live.",
+      "testStrategy": "Create and move content items across channels, confirm drafts survive reloads, and verify the UI distinguishes scheduled, drafted, and research-only items.",
+      "subtasks": []
+    },
+    {
+      "id": "5",
+      "title": "Deliver the metrics dashboard for social and business KPIs",
+      "description": "Show social growth and SaaS/business metrics in one honest dashboard.",
+      "status": "pending",
+      "priority": "medium",
+      "dependencies": ["1", "2"],
+      "details": "Add social metrics, growth trend charts, and business KPIs like MRR, churn, CAC, LTV, and MGM. Preserve explicit empty-state behavior when a data source is not yet integrated, and avoid fake numbers or decorative placeholders that imply live data.",
+      "testStrategy": "Load the dashboard with and without data sources connected, confirm empty states are explicit, and validate chart series and metric cards render correctly in both cases.",
+      "subtasks": []
+    },
+    {
+      "id": "6",
+      "title": "Wire Notion and second-brain synchronization",
+      "description": "Plan and implement the gradual sync path from Notion into Mission Control.",
+      "status": "pending",
+      "priority": "medium",
+      "dependencies": ["1", "2"],
+      "details": "Create the sync boundary for pulling the Second Brain and project management context from Notion, then store imported records in a way that can later replace the external dependency. Keep the migration incremental and reversible.",
+      "testStrategy": "Sync a small Notion sample set, confirm fields map correctly, and ensure re-running the sync does not duplicate records.",
+      "subtasks": []
+    },
+    {
+      "id": "7",
+      "title": "Implement the daily feedback loop and decision digest",
+      "description": "Combine agenda, meetings, deliveries, and follow-up into one daily operating view.",
+      "status": "pending",
+      "priority": "medium",
+      "dependencies": ["3", "4", "5", "6"],
+      "details": "Build a daily summary that shows what was planned, what was completed, what is blocked, and what must return to follow-up. This layer should consolidate signals from tasks, content, metrics, and imported context without duplicating the underlying sources.",
+      "testStrategy": "Seed one sample day with planned, done, blocked, and follow-up items, then confirm the digest surfaces each category clearly and only once.",
+      "subtasks": []
+    },
+    {
+      "id": "8",
+      "title": "Route cron delegation and Telegram alert policy",
+      "description": "Split dashboard-only updates from alert-worthy Telegram messages and boss delegation.",
+      "status": "pending",
+      "priority": "medium",
+      "dependencies": ["4", "5", "7"],
+      "details": "Define how FLG and MGM-style jobs publish results into Shared, how Mission Control consolidates them, and what gets escalated to Telegram versus kept in the dashboard. Add a clear policy so alerts are concise and actionable instead of noisy.",
+      "testStrategy": "Simulate one content cron and one metrics cron, confirm one stays dashboard-only while the other emits a concise alert, and verify the routing rules match the documented policy.",
+      "subtasks": []
+    }
+  ]
+}

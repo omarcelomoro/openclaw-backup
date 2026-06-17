@@ -15,6 +15,8 @@ Centralizar documentação operacional que Marcelo consiga abrir rápido, entend
 - `comercial/` — cadência comercial e leitura semanal
 - `conteudo-marketing/` — workflows operacionais de conteúdo e marketing
 - `plano-mestre-workflows-leevre.md` — documento central com 8 workflows, auditoria e cronograma diário
+- `../../rotinas/uso-task-master-prd-leevre.md` — quebra de PRD e revisão de backlog
+- `../../rotinas/workflow-triagem-browser-use-leevre.md` — triagem de Gmail/HubSpot com navegador
 
 ## Padrão das áreas
 Cada área deve ter:

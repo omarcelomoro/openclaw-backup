@@ -15,7 +15,7 @@
 | Canal | Ferramenta | Status |
 |-------|-----------|--------|
 | WhatsApp | Evolution API v1.8.7 | ✅ Conectado |
-| Email Marketing | Brevo | ⏳ Aguardando API key |
+| Email Marketing | Brevo | ✅ API key local registrada; envio do IIP via servidor |
 | Meta Ads | Pixel | ⏳ A configurar |
 | Telegram Marketing | Bot OpenClaw | ✅ Chat -1003706469372 / Tópico 6 |
 
@@ -32,11 +32,12 @@
 1. **Alerta de renovação** — 30/15/7 dias antes → WhatsApp + email ao cliente
 2. **Notificação Marketing** — novos leads → Telegram grupo Marketing
 3. **Lead novo WhatsApp** → HubSpot (criar contato + deal)
+   - IIP já está com sync local preparado e token privado configurado em `tenacitOS/.env.local` para criação/atualização de contatos.
+   - O e-mail do IIP agora é disparado via Brevo no backend, sem depender de EmailJS no browser.
 4. **Relatório semanal** → Telegram sexta 16h
 
 ## Próximos Passos
 
-- [ ] Brevo: cadastrar e obter API key
 - [ ] n8n: configurar workflows de renovação
 - [ ] Meta Ads: pixel no site + audiência customizada da base
 - [ ] Emails faltantes: coletar progressivamente via formulários/WhatsApp
