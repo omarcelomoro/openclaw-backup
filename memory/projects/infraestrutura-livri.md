@@ -27,3 +27,9 @@ Configurar email `livri@leevrecorretora.com.br` via Google Workspace
 - Solução: usar `ssh -p 2222 root@187.77.247.207` quando na rede do escritório
 - UFW foi temporariamente desativado durante diagnóstico e reativado
 - Firewall Hostinger: grupo antigo (256672) deletado, novo grupo "Leevre-VPS" (256842→256935) ativo
+
+## OpenClaw upgrade (17/06/2026)
+- Backup criado antes da mudança em `/root/.openclaw/backups/openclaw-upgrade-20260617T150800Z`.
+- `npm install -g openclaw@latest` foi executado e o runtime ficou em `OpenClaw 2026.6.8 (844f405)`, alinhado ao release `v2026.6.8`.
+- `openclaw gateway probe` respondeu `Reachable: yes`, mas com timeout na leitura de follow-up.
+- `openclaw status --json` ainda mostrou aviso de plugin legado `lossless-claw` ignorado por incompatibilidade de versão.
