@@ -2,13 +2,13 @@
 
 > Itens aguardando input, acesso ou decisão.
 > Esta lista também funciona como memória operacional de tarefas em aberto para resgate rápido quando Marcelo pedir.
-> Atualizado: 24/04/2026
+> Atualizado: 19/06/2026
+> Revisado em 2026-06-19: a decisão sobre CRM já foi tomada; a pendência antiga foi removida.
 
 ---
 
 ## Prioridade estrutural
 
-- [ ] **Decisão sobre CRM** — Notion, HubSpot ou similar. Implementar e alimentar é prioridade listada.
 - [ ] **Definir persona do público-alvo** — trabalhar juntos para detalhar dores, segmentação e perfil específico para conteúdo de consórcio.
 
 ## Aguardando Marcelo
