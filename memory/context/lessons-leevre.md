@@ -51,3 +51,10 @@ Usar formato curto:
 - **O que não funcionou:** confiar que o contexto permaneceria só no chat
 - **Decisão prática:** registrar pendências, itens parados e próximos passos com disciplina
 - **Aplicar onde:** memória, revisões, acompanhamento
+
+### [Comercial] SDR não deve depender de um número específico
+- **Contexto:** criação de SDR no WhatsApp com possibilidade de troca futura de número
+- **O que funcionou:** pensar o SDR como função e playbook, não como telefone
+- **O que não funcionou:** amarrar a operação ao canal atual e perder continuidade na migração
+- **Decisão prática:** manter agente, script, CRM e automações independentes do número; o número vira apenas conector
+- **Aplicar onde:** WhatsApp, campanhas IG/TikTok, automações, handoff comercial
