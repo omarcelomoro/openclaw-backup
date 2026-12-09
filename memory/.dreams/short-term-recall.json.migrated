@@ -1,0 +1,622 @@
+{
+  "version": 1,
+  "updatedAt": "2026-04-30T10:38:29.321Z",
+  "entries": {
+    "memory:memory/2026-04-04.md:1:9": {
+      "key": "memory:memory/2026-04-04.md:1:9",
+      "path": "memory/2026-04-04.md",
+      "startLine": 1,
+      "endLine": 9,
+      "source": "memory",
+      "snippet": "# Memória — 04/04/2026 - Preferência explícita do Marcelo: se uma tarefa parecer complexa demais, sugerir trocar o modelo para Anthropic antes de seguir. - Lastlink: login da área de membros foi validado em 04/04; o erro anterior era senha testada sem o `h` final. A senha correta fornecida pelo Marcelo funcionou e liberou acesso à aula 1. - Curso Lastlink \"Imersão OpenClaw nos Negócios\": aula 1 acessível em 04/04 com duração exibida de 3h13min e 4 anexos visíveis (`guia-cerebro.pdf`, `guia-onboarding.pdf`, `faq-imersao-dia1.pdf`, `apresentacao-dia1.pdf`). - Repositório GitHub identificado dentro da aula 1: `https://github.com/pixel-educacao/imersao-openclaw-negocios/tree/main/cerebro`. - Pl",
+      "recallCount": 4,
+      "dailyCount": 0,
+      "groundedCount": 0,
+      "totalScore": 1.3108965404101287,
+      "maxScore": 0.39406383664612216,
+      "firstRecalledAt": "2026-04-30T10:10:29.955Z",
+      "lastRecalledAt": "2026-04-30T10:19:40.759Z",
+      "queryHashes": [
+        "f3d933825f77",
+        "e0d5e034a5ea",
+        "fee50d87adf9",
+        "88a8bd384bd9"
+      ],
+      "recallDays": [
+        "2026-04-30"
+      ],
+      "conceptTags": [
+        "04/04/2026",
+        "04/04",
+        "guia-cerebro.pdf",
+        "guia-onboarding.pdf",
+        "faq-imersao-dia1.pdf",
+        "apresentacao-dia1.pdf",
+        "memória",
+        "preferência"
+      ]
+    },
+    "memory:memory/2026-03-28.md:1:30": {
+      "key": "memory:memory/2026-03-28.md:1:30",
+      "path": "memory/2026-03-28.md",
+      "startLine": 1,
+      "endLine": 30,
+      "source": "memory",
+      "snippet": "# Notas do dia — 28/03/2026 ## Google OAuth via gogcli — configurado - `marcelo@leevrecorretora.com.br` ✅ conectado - Permissões: Gmail, Calendar, Drive, Sheets, Docs, Contacts, Tasks, Chat e mais - Tokens em `/root/.config/gogcli/` - Gmail funcionando: `gogcli gmail search \"is:unread\" -a marcelo@leevrecorretora.com.br` - `atendimento@leevrecorretora.com.br` ✅ conectado - Mesmas permissões - Este é o email oficial da Livri (substituiu `atendimentolivri@gmail.com`) - People API precisa ser ativada para `gogcli whoami` funcionar: https://console.developers.google.com/apis/api/people.googleapis.com/overview?project=459550254172 - Emails não lidos de Marcelo vistos: Allianz vistori",
+      "recallCount": 4,
+      "dailyCount": 0,
+      "groundedCount": 0,
+      "totalScore": 1.4808828582263154,
+      "maxScore": 0.4290935172460759,
+      "firstRecalledAt": "2026-04-30T10:10:29.955Z",
+      "lastRecalledAt": "2026-04-30T10:24:49.378Z",
+      "queryHashes": [
+        "f3d933825f77",
+        "911811044538",
+        "e07f2d2ca733",
+        "4e5c8d50c060"
+      ],
+      "recallDays": [
+        "2026-04-30"
+      ],
+      "conceptTags": [
+        "28/03/2026",
+        "leevrecorretora.com.br",
+        "config/gogcli",
+        "gmail.com",
+        "notas",
+        "dia",
+        "google",
+        "oauth"
+      ]
+    },
+    "memory:memory/sessions/2026-03-26.md:1:32": {
+      "key": "memory:memory/sessions/2026-03-26.md:1:32",
+      "path": "memory/sessions/2026-03-26.md",
+      "startLine": 1,
+      "endLine": 32,
+      "source": "memory",
+      "snippet": "# Sessão 26/03/2026 ## Arquitetura de memória migrada **O que foi feito:** - Implementada nova estrutura de subpastas conforme PRD (Março 2026) - Criadas pastas: `memory/context/`, `memory/projects/`, `memory/sessions/`, `memory/integrations/`, `memory/feedback/` - Migrado decisions.md, lessons.md, people.md, pending.md → `memory/context/` - Criado `memory/context/business-context.md` com contexto do negócio - projects.md quebrado em 4 arquivos individuais em `memory/projects/` - Criados feedback loops vazios (content.json, tasks.json, tone.json) - MEMORY.md reescrito como índice com mapa da estrutura - AGENTS.md atualizado com novos caminhos e regras de memória **Arquivos antigos** (em `",
+      "recallCount": 3,
+      "dailyCount": 0,
+      "groundedCount": 0,
+      "totalScore": 1.0081147406827202,
+      "maxScore": 0.35337648147927514,
+      "firstRecalledAt": "2026-04-30T10:10:29.955Z",
+      "lastRecalledAt": "2026-04-30T10:18:51.397Z",
+      "queryHashes": [
+        "f3d933825f77",
+        "dfed475857b9",
+        "fee50d87adf9"
+      ],
+      "recallDays": [
+        "2026-04-30"
+      ],
+      "conceptTags": [
+        "26/03/2026",
+        "memory/context",
+        "memory/projects",
+        "memory/sessions",
+        "memory/integrations",
+        "memory/feedback",
+        "decisions.md",
+        "lessons.md"
+      ]
+    },
+    "memory:memory/2026-04-06.md:13:18": {
+      "key": "memory:memory/2026-04-06.md:13:18",
+      "path": "memory/2026-04-06.md",
+      "startLine": 13,
+      "endLine": 18,
+      "source": "memory",
+      "snippet": "- Auditoria de acesso do HubSpot foi retomada com leitura inicial positiva: token/acesso funcionando e pipeline de negócios acessível; foi identificado um pipeline com estágios como Lead Recebido, Primeiro Contato, Simulação Enviada, Proposta Aceita, Contrato Assinado, Ganho e Perdido. Próximo passo acordado: aprofundar auditoria sem alterar nada e depois recomendar a adaptação ideal para consórcio. - Tarefa deixada explicitamente como pendente por Marcelo em 06/04: concluir depois o \"cérebro\" da Leevre com auditoria/recomendação final do HubSpot, estrutura do cérebro adaptada da Imersão, pipeline de consórcio, propriedades recomendadas no CRM e plano de 90 dias. Não implementar mudanças em",
+      "recallCount": 5,
+      "dailyCount": 0,
+      "groundedCount": 0,
+      "totalScore": 1.6721954660906704,
+      "maxScore": 0.36642022355469483,
+      "firstRecalledAt": "2026-04-30T10:10:29.955Z",
+      "lastRecalledAt": "2026-04-30T10:29:24.074Z",
+      "queryHashes": [
+        "f3d933825f77",
+        "dfed475857b9",
+        "fee50d87adf9",
+        "88a8bd384bd9",
+        "7ee1647f3fef"
+      ],
+      "recallDays": [
+        "2026-04-30"
+      ],
+      "conceptTags": [
+        "token/acesso",
+        "06/04",
+        "auditoria/recomendação",
+        "auditoria",
+        "acesso",
+        "hubspot",
+        "foi",
+        "retomada"
+      ]
+    },
+    "memory:memory/sessions/2026-03-26.md:26:41": {
+      "key": "memory:memory/sessions/2026-03-26.md:26:41",
+      "path": "memory/sessions/2026-03-26.md",
+      "startLine": 26,
+      "endLine": 41,
+      "source": "memory",
+      "snippet": "- Client secret salvo em `/root/.openclaw/gog_client_secret.json` (chmod 600) - Projeto Google Cloud: `livri-491419` - Variáveis no `.env`: GOG_KEYRING_PASSWORD, GOG_ACCOUNT, MARCELO_GOG_ACCOUNT - HEARTBEAT.md configurado pra monitorar calendário e email do Marcelo ## Calendário Marcelo — próximos compromissos vistos - 27/03 10h — Vencimento cobrança R$1.500,00 (AGENCIA POCT LTDA) - 02/04 08h30 — Boleto La Mobili - 02/04 10h30 — Boleto Itaú - 05/04 — Aniversário (pessoa não identificada — Marcelo não respondeu quem é) ## Email da Livri - Conta: `atendimento@leevrecorretora.com.br` - Senha salva no `.env` como LIVRI_EMAIL_PASS - Conta `atendimentolivri@gmail.com` — existia antes, senha alte",
+      "recallCount": 4,
+      "dailyCount": 0,
+      "groundedCount": 0,
+      "totalScore": 1.3487506532483113,
+      "maxScore": 0.3707130037806995,
+      "firstRecalledAt": "2026-04-30T10:10:29.955Z",
+      "lastRecalledAt": "2026-04-30T10:24:28.067Z",
+      "queryHashes": [
+        "f3d933825f77",
+        "dfed475857b9",
+        "39f036124c35",
+        "c7edb5511892"
+      ],
+      "recallDays": [
+        "2026-04-30"
+      ],
+      "conceptTags": [
+        "openclaw/gog-client-secret.json",
+        "livri-491419",
+        "gog-keyring-password",
+        "gog-account",
+        "marcelo-gog-account",
+        "heartbeat.md",
+        "27/03",
+        "1.500"
+      ]
+    },
+    "memory:memory/2026-03-27.md:1:28": {
+      "key": "memory:memory/2026-03-27.md:1:28",
+      "path": "memory/2026-03-27.md",
+      "startLine": 1,
+      "endLine": 28,
+      "source": "memory",
+      "snippet": "# Notas do dia — 27/03/2026 ## Conteúdo — Hooks criados - 10 hooks para \"sair do aluguel\" entregues - 8 hooks para \"brasileiros no exterior\" entregues - Fechamento fatal criado para hook \"Quem recebe em dólar ou euro...\" - Marcelo confirmou que SOUL.md estava configurado (22/03) ## Atualizações de arquivos - SOUL.md: adicionadas seções \"Mentes que me inspiram\", \"Anti-Patterns com Exemplos\", \"Never Dos\", \"Inspirational Anchors\", personalidade forte e curiosidade - USER.md: perfil expandido com localização (Vila Velha/ES), expertise profissional, rebranding Leevre, habilidades, objetivos recorrentes - IDENTITY.md: background expandido (empreendedora de coração, paixão por execução, superpo",
+      "recallCount": 1,
+      "dailyCount": 0,
+      "groundedCount": 0,
+      "totalScore": 0.286453822011352,
+      "maxScore": 0.286453822011352,
+      "firstRecalledAt": "2026-04-30T10:10:29.955Z",
+      "lastRecalledAt": "2026-04-30T10:10:29.955Z",
+      "queryHashes": [
+        "f3d933825f77"
+      ],
+      "recallDays": [
+        "2026-04-30"
+      ],
+      "conceptTags": [
+        "27/03/2026",
+        "soul.md",
+        "22/03",
+        "anti-patterns",
+        "user.md",
+        "velha/es",
+        "identity.md",
+        "notas"
+      ]
+    },
+    "memory:memory/2026-04-03.md:81:118": {
+      "key": "memory:memory/2026-04-03.md:81:118",
+      "path": "memory/2026-04-03.md",
+      "startLine": 81,
+      "endLine": 118,
+      "source": "memory",
+      "snippet": "- Via Gmail: apenas 3 emails pessoais encontrados dos 370 faltantes - Motivo: clientes comunicam via WhatsApp, não email - **Solução futura:** Agger tem emails nos cadastros (verificar API) --- ## Pendências Abertas (atualizado) - [ ] **n8n workflows** — criar automações: renovação WhatsApp + email + alerta Telegram - [ ] **Brevo sender domain** — configurar domínio leevrecorretora.com.br no Brevo - [ ] **HubSpot pipeline seguros** — preencher prêmios Porto manualmente - [ ] **Email livri@leevrecorretora.com.br** — Google Workspace (~R$30/mês) pendente - [ ] **Google Sheets API** — projeto 459550254172 pertence a outra conta (não marcelo@leevrecorretora) - [ ] **Agger API** — verificar se",
+      "recallCount": 3,
+      "dailyCount": 0,
+      "groundedCount": 0,
+      "totalScore": 1.1590287848222778,
+      "maxScore": 0.4366491302957489,
+      "firstRecalledAt": "2026-04-30T10:10:36.858Z",
+      "lastRecalledAt": "2026-04-30T10:24:28.062Z",
+      "queryHashes": [
+        "dfed475857b9",
+        "911811044538",
+        "e07f2d2ca733"
+      ],
+      "recallDays": [
+        "2026-04-30"
+      ],
+      "conceptTags": [
+        "leevrecorretora.com.br",
+        "30/mês",
+        "via",
+        "gmail",
+        "apenas",
+        "emails",
+        "pessoais",
+        "encontrados"
+      ]
+    },
+    "memory:memory/sessions/2026-04-06.md:1:29": {
+      "key": "memory:memory/sessions/2026-04-06.md:1:29",
+      "path": "memory/sessions/2026-04-06.md",
+      "startLine": 1,
+      "endLine": 29,
+      "source": "memory",
+      "snippet": "## 2026-04-06 — Hardening OpenClaw + VPS ### OpenClaw - openclaw.json de 644 para 600 - groupPolicy de open para allowlist - exec.security de full para allowlist - exec.ask de off para on-miss - tools.profile = messaging - fs.workspaceOnly = true - sandbox.mode = all ### Firewall - UFW ativado: allow 22, 2222, 80, 443, 8080 - Porta 18789 removida ### SSH - Usuário marcelo criado com sudo - Chave ed25519 do Windows instalada - PasswordAuthentication no - PermitRootLogin no - PubkeyAuthentication yes ### Pendências - Evolution API pública em 8080 - Rotação de segredos expostos - DNS evolution.leevre.com.br pendente - Updates + reboot - Revisar porta 2222",
+      "recallCount": 3,
+      "dailyCount": 0,
+      "groundedCount": 0,
+      "totalScore": 0.9007419834717405,
+      "maxScore": 0.33588943731870285,
+      "firstRecalledAt": "2026-04-30T10:12:18.112Z",
+      "lastRecalledAt": "2026-04-30T10:23:35.612Z",
+      "queryHashes": [
+        "e0d5e034a5ea",
+        "88a8bd384bd9",
+        "39f036124c35"
+      ],
+      "recallDays": [
+        "2026-04-30"
+      ],
+      "conceptTags": [
+        "openclaw.json",
+        "exec.security",
+        "exec.ask",
+        "on-miss",
+        "tools.profile",
+        "fs.workspaceonly",
+        "sandbox.mode",
+        "evolution.leevre.com.br"
+      ]
+    },
+    "memory:memory/2026-04-02.md:58:77": {
+      "key": "memory:memory/2026-04-02.md:58:77",
+      "path": "memory/2026-04-02.md",
+      "startLine": 58,
+      "endLine": 77,
+      "source": "memory",
+      "snippet": "- [ ] **n8n self-hosted** — decidido instalar, não foi feito - [ ] **Google Sheets API** — adiado pelo Marcelo - [ ] **Leitura PDFs seguros Abril 2025** → deals no HubSpot (ficou incompleto) - [ ] **Email livri@leevrecorretora.com.br** — sem decisão sobre Google Workspace - [ ] **Bitwarden self-hosted** — sem confirmação ### Fluxo SDR planejado (não implementado) WhatsApp → Agente IA (qualifica) → n8n → HubSpot (deal) → notifica Telegram ### Dados financeiros que Marcelo não respondeu - Taxa de conversão real (10 entrevistas → ? vendas) - Nº de entrevistas/mês - Mix % imóvel vs auto vs seguros - Tem contador? Quanto paga? ## Perguntas em aberto - Qual evento/curso dos slides de planejamen",
+      "recallCount": 2,
+      "dailyCount": 0,
+      "groundedCount": 0,
+      "totalScore": 0.868975594856523,
+      "maxScore": 0.4376021982097888,
+      "firstRecalledAt": "2026-04-30T10:18:58.388Z",
+      "lastRecalledAt": "2026-04-30T10:24:49.378Z",
+      "queryHashes": [
+        "911811044538",
+        "4e5c8d50c060"
+      ],
+      "recallDays": [
+        "2026-04-30"
+      ],
+      "conceptTags": [
+        "self-hosted",
+        "leevrecorretora.com.br",
+        "entrevistas/mês",
+        "evento/curso",
+        "n8n",
+        "self",
+        "hosted",
+        "decidido"
+      ]
+    },
+    "memory:memory/2026-04-02.md:33:64": {
+      "key": "memory:memory/2026-04-02.md:33:64",
+      "path": "memory/2026-04-02.md",
+      "startLine": 33,
+      "endLine": 64,
+      "source": "memory",
+      "snippet": "- WhatsApp integrado via Evolution API — número: **5527996101272** (@leevrebot) - 13 crons configurados (watchdog, agenda, email urgente, backup, segurança, etc.) - GitHub token movido para credential store seguro (/root/.git-credentials chmod 600) - HubSpot: conectado e com contatos - Google Drive: pasta de seguros compartilhada (pasta ID: 15Wcyoq0MY-uNMAT1ABD_U8raS_rgFz-7) ### Planejamento Estratégico 2026 - Framework M0-M12 (slides de evento não identificado) - Rituais SLG: daily 09:30, weekly sexta 16h, monthly dia 1, quarterly - Modelo 2026: SLG + MLG (hoje 100% SLG = gargalo) - KPIs: R$5M/mês, 40+ leads, >25% conversão - Cultura: \"Colaboração é a engrenagem principal. Time primeiro.\"",
+      "recallCount": 2,
+      "dailyCount": 0,
+      "groundedCount": 0,
+      "totalScore": 0.8515829378723561,
+      "maxScore": 0.4355404864390122,
+      "firstRecalledAt": "2026-04-30T10:18:58.388Z",
+      "lastRecalledAt": "2026-04-30T10:24:49.378Z",
+      "queryHashes": [
+        "911811044538",
+        "4e5c8d50c060"
+      ],
+      "recallDays": [
+        "2026-04-30"
+      ],
+      "conceptTags": [
+        "backup",
+        "git-credentials",
+        "m0-m12",
+        "5m/mês",
+        "whatsapp",
+        "integrado",
+        "via",
+        "evolution"
+      ]
+    },
+    "memory:memory/2026-04-03.md:43:89": {
+      "key": "memory:memory/2026-04-03.md:43:89",
+      "path": "memory/2026-04-03.md",
+      "startLine": 43,
+      "endLine": 89,
+      "source": "memory",
+      "snippet": "- Campos: Nome, CPF, Nascimento, Email, Telefone, Seguradora, Produto, Vigência, Valor, Placa, Nº Proposta, Corretor, Status - 40 erros (pastas sem PDF — não crítico) ## Renovações Urgentes — Abril 2026 (35 clientes) - Planilha separada: https://docs.google.com/spreadsheets/d/13x9DTU_gG5RvFhyINk3FJhBVGvjMNu8xBHPCMzuGvvg/edit - 14 deals já criados no HubSpot: https://app.hubspot.com/contacts/51263667/deals - Clientes Porto: prêmio em imagem (não extraível) — Marcelo preenche manualmente --- ## Telegram — Grupo Marketing - ID: -1003706469372 - Tópico: 6 - Link: https://t.me/c/3706469372/6 - Uso: hub de alertas de marketing (lead novo, renovação, campanhas, relatórios) --- ## Stack de Ma",
+      "recallCount": 2,
+      "dailyCount": 0,
+      "groundedCount": 0,
+      "totalScore": 0.8178019351676837,
+      "maxScore": 0.4243723665699806,
+      "firstRecalledAt": "2026-04-30T10:18:58.388Z",
+      "lastRecalledAt": "2026-04-30T10:24:49.378Z",
+      "queryHashes": [
+        "911811044538",
+        "4e5c8d50c060"
+      ],
+      "recallDays": [
+        "2026-04-30"
+      ],
+      "conceptTags": [
+        "t.me/c/3706469372/6",
+        "campos",
+        "nome",
+        "cpf",
+        "nascimento",
+        "email",
+        "telefone",
+        "seguradora"
+      ]
+    },
+    "memory:memory/2026-04-03.md:1:48": {
+      "key": "memory:memory/2026-04-03.md:1:48",
+      "path": "memory/2026-04-03.md",
+      "startLine": 1,
+      "endLine": 48,
+      "source": "memory",
+      "snippet": "# Memória — 03/04/2026 ## n8n — Instalado e Rodando ✅ - Instalado via Docker no VPS 187.77.247.207 - Porta: 5678 (apenas localhost — não exposto externamente) - Auth: admin / Livrisualinda - Volume: n8n_data - Status: `{\"status\":\"ok\"}` confirmado - Restart policy: unless-stopped - Timezone: America/Sao_Paulo **Para acessar:** SSH tunnel ou via Traefik (ainda não configurado proxy externo) --- ## Brevo — Conta criada - Email: marcelo@leevrecorretora.com.br - API Key salva em /root/.openclaw/.env como `BREVO_API_KEY` - Plano free: até 300 emails/dia - **Próximo passo:** configurar sender domain + workflows no n8n --- ## Gemini — Configurado como fallback - API Key: salva em .env como",
+      "recallCount": 1,
+      "dailyCount": 0,
+      "groundedCount": 0,
+      "totalScore": 0.41883814101156364,
+      "maxScore": 0.41883814101156364,
+      "firstRecalledAt": "2026-04-30T10:18:58.388Z",
+      "lastRecalledAt": "2026-04-30T10:18:58.388Z",
+      "queryHashes": [
+        "911811044538"
+      ],
+      "recallDays": [
+        "2026-04-30"
+      ],
+      "conceptTags": [
+        "03/04/2026",
+        "187.77.247.207",
+        "n8n-data",
+        "unless-stopped",
+        "america/sao-paulo",
+        "leevrecorretora.com.br",
+        "brevo-api-key",
+        "emails/dia"
+      ]
+    },
+    "memory:memory/2026-03-27.md:20:54": {
+      "key": "memory:memory/2026-03-27.md:20:54",
+      "path": "memory/2026-03-27.md",
+      "startLine": 20,
+      "endLine": 54,
+      "source": "memory",
+      "snippet": "- PROJECTS.md: criado com projetos ativos, concluídos e backlog - memory/: estrutura de topic files criada ## Configurações de sistema - Fallback de modelo: `claude-sonnet-4` adicionado - Sub-agentes configurados para `claude-haiku-3-5` - `agents.defaults.compaction.mode = default` - `agents.defaults.contextTokens = 160000` - `agents.defaults.compaction.reserveTokensFloor = 30000` - `gogcli v0.12.0` instalado no VPS (via tar.gz Linux) - Compaction mode anterior era `safeguard`, agora `default` ## Google OAuth conectado via gogcli - `marcelo@leevrecorretora.com.br` ✅ — Gmail, Calendar, Drive, Sheets, Docs, Contacts, Tasks - `atendimento@leevrecorretora.com.br` ✅ — mesmas permissões - Toke",
+      "recallCount": 2,
+      "dailyCount": 0,
+      "groundedCount": 0,
+      "totalScore": 0.7140858889404318,
+      "maxScore": 0.4086624513464131,
+      "firstRecalledAt": "2026-04-30T10:18:58.388Z",
+      "lastRecalledAt": "2026-04-30T10:23:35.612Z",
+      "queryHashes": [
+        "911811044538",
+        "39f036124c35"
+      ],
+      "recallDays": [
+        "2026-04-30"
+      ],
+      "conceptTags": [
+        "projects.md",
+        "claude-sonnet-4",
+        "sub-agentes",
+        "claude-haiku-3-5",
+        "agents.defaults.compaction.mode",
+        "agents.defaults.contexttokens",
+        "v0.12.0",
+        "tar.gz"
+      ]
+    },
+    "memory:memory/2026-03-27.md:46:73": {
+      "key": "memory:memory/2026-03-27.md:46:73",
+      "path": "memory/2026-03-27.md",
+      "startLine": 46,
+      "endLine": 73,
+      "source": "memory",
+      "snippet": "- Retomar: gerar novo QR com `gogcli instance/connect/leevre` + API key `livri-evolution-key-2026` - Manager acessível em `http://localhost:8080/manager` - Redis desativado (bug v2.2.3), PostgreSQL ativo - Credenciais salvas no `.env` ## Funil digital — contexto capturado - 99% das vendas atuais do Marcelo são offline (rede de relacionamento) - Usa WhatsApp Business (não o comum) - Quer: gestão de redes sociais, tráfego pago, email marketing, marketing de indicação - Projeto `memory/projects/funil-digital.md` criado com plano completo ## Pendências abertas - [ ] WhatsApp: escanear QR code da Evolution API (retomar quando Marcelo tiver tempo) - [ ] People API: ativar no Google Console par",
+      "recallCount": 1,
+      "dailyCount": 0,
+      "groundedCount": 0,
+      "totalScore": 0.37427882301298704,
+      "maxScore": 0.37427882301298704,
+      "firstRecalledAt": "2026-04-30T10:24:27.969Z",
+      "lastRecalledAt": "2026-04-30T10:24:27.969Z",
+      "queryHashes": [
+        "fc30dfb66a66"
+      ],
+      "recallDays": [
+        "2026-04-30"
+      ],
+      "conceptTags": [
+        "instance/connect/leevre",
+        "livri-evolution-key-2026",
+        "8080/manager",
+        "v2.2.3",
+        "memory/projects/funil-digital.md",
+        "retomar",
+        "gerar",
+        "novo"
+      ]
+    },
+    "memory:memory/2026-04-06.md:8:13": {
+      "key": "memory:memory/2026-04-06.md:8:13",
+      "path": "memory/2026-04-06.md",
+      "startLine": 8,
+      "endLine": 13,
+      "source": "memory",
+      "snippet": "- A meta de R$60 milhões em consórcio até dez/2026 foi traduzida em ordem de grandeza para ~188 vendas no ano, média ~15,7 vendas/mês e ~R$1,48 milhão de comissão se mantida a comissão média histórica observada. - Marcelo informou que ainda não possui métricas comerciais básicas de consórcio estruturadas, como leads/mês, conversão, reuniões semanais e registro consistente de pipeline; conclusão operacional: o gargalo comercial central hoje é ausência de medição do funil. - Recomendação estratégica alinhada com a conversa: priorizar 1) blindagem/operação de seguros, 2) rastreamento mínimo do funil de consórcio, 3) escala de aquisição de leads, 4) contratação comercial. - Marcelo lembrou que o",
+      "recallCount": 3,
+      "dailyCount": 0,
+      "groundedCount": 0,
+      "totalScore": 1.2845424019610419,
+      "maxScore": 0.45234774070643663,
+      "firstRecalledAt": "2026-04-30T10:24:28.048Z",
+      "lastRecalledAt": "2026-04-30T10:38:29.321Z",
+      "queryHashes": [
+        "c7f062c0e856",
+        "4e5c8d50c060",
+        "968171be7454"
+      ],
+      "recallDays": [
+        "2026-04-30"
+      ],
+      "conceptTags": [
+        "dez/2026",
+        "vendas/mês",
+        "leads/mês",
+        "blindagem/operação",
+        "meta",
+        "milhões",
+        "consórcio",
+        "até"
+      ]
+    },
+    "memory:memory/sessions/2026-04-30.md:1:17": {
+      "key": "memory:memory/sessions/2026-04-30.md:1:17",
+      "path": "memory/sessions/2026-04-30.md",
+      "startLine": 1,
+      "endLine": 17,
+      "source": "memory",
+      "snippet": "## Auditoria HubSpot Leevre — 30/04/2026 - Marcelo pediu para seguir com a priorização das pendências. - Auditoria read-only do HubSpot executada via API, sem alterar dados. - Estado encontrado: 1 pipeline default com 7 etapas; deals de renovação de seguros de abril/2026 estão misturados no pipeline geral. - Propriedades customizadas de deals encontradas: `consorcio_canal_detalhado`, `consorcio_mensagem_inicial`, `consorcio_origem_lead`. - Propriedades essenciais ausentes no HubSpot: produto, segmento, administradora, valor de crédito/carta, comissão, produtor, vencimento, seguradora, placa, CPF etc. - Conclusão: HubSpot está conectado, mas falta modelagem para virar cérebro comercial da L",
+      "recallCount": 3,
+      "dailyCount": 0,
+      "groundedCount": 0,
+      "totalScore": 1.1511165128662535,
+      "maxScore": 0.40669676978969654,
+      "firstRecalledAt": "2026-04-30T10:24:28.048Z",
+      "lastRecalledAt": "2026-04-30T10:38:29.321Z",
+      "queryHashes": [
+        "c7f062c0e856",
+        "7ee1647f3fef",
+        "968171be7454"
+      ],
+      "recallDays": [
+        "2026-04-30"
+      ],
+      "conceptTags": [
+        "30/04/2026",
+        "read-only",
+        "abril/2026",
+        "consorcio-canal-detalhado",
+        "consorcio-mensagem-inicial",
+        "consorcio-origem-lead",
+        "crédito/carta",
+        "auditoria"
+      ]
+    },
+    "memory:memory/2026-04-06.md:1:9": {
+      "key": "memory:memory/2026-04-06.md:1:9",
+      "path": "memory/2026-04-06.md",
+      "startLine": 1,
+      "endLine": 9,
+      "source": "memory",
+      "snippet": "# 2026-04-06 - Marcelo compartilhou a planilha Google Sheets \"Produção\" com `atendimento@leevrecorretora.com.br`; o arquivo foi localizado via email de compartilhamento e acessado por export do Drive após limitação da API do Google Sheets. - Análise inicial da planilha \"Produção\": comissões históricas aproximadas por ano em `Fat.Analítico` foram 2021 ~R$93,9 mil, 2022 ~R$162,1 mil, 2023 ~R$155,3 mil, 2024 ~R$236,6 mil, 2025 ~R$519,3 mil, 2026 parcial ~R$151,3 mil. - Leitura estratégica da base: seguros sustentam o caixa/recorrência; consórcio é a principal alavanca de escala. - Análise de consórcio consolidada: 63 vendas identificadas, PL total aproximado de R$20,1 milhões, comissão total a",
+      "recallCount": 1,
+      "dailyCount": 0,
+      "groundedCount": 0,
+      "totalScore": 0.3817123485922345,
+      "maxScore": 0.3817123485922345,
+      "firstRecalledAt": "2026-04-30T10:24:28.048Z",
+      "lastRecalledAt": "2026-04-30T10:24:28.048Z",
+      "queryHashes": [
+        "c7f062c0e856"
+      ],
+      "recallDays": [
+        "2026-04-30"
+      ],
+      "conceptTags": [
+        "leevrecorretora.com.br",
+        "fat.analítico",
+        "caixa/recorrência",
+        "marcelo",
+        "compartilhou",
+        "planilha",
+        "google",
+        "sheets"
+      ]
+    },
+    "memory:memory/sessions/2026-04-30.md:15:28": {
+      "key": "memory:memory/sessions/2026-04-30.md:15:28",
+      "path": "memory/sessions/2026-04-30.md",
+      "startLine": 15,
+      "endLine": 28,
+      "source": "memory",
+      "snippet": "- Marcelo enviou referência do X sobre reduzir uso de tokens no OpenClaw com respostas mais tersas. - Auditoria: instrução é segura e útil; melhora custo, clareza técnica e disciplina operacional, desde que preserve nuance em estratégia/segurança/contexto humano. - Implementado em `AGENTS.md` seção `Response Compression`. - Regra instalada: respostas técnicas curtas e precisas; cortar filler, hedging, elogios vazios, redundância e explicação opcional; manter exatos código, comandos, paths, URLs, números, datas, avisos, permissões e erros; usar prosa normal quando clareza/estratégia/segurança/empatia exigirem nuance. ## Decisões Marcelo — fechamento operacional hoje - HubSpot: Marcelo decid",
+      "recallCount": 1,
+      "dailyCount": 0,
+      "groundedCount": 0,
+      "totalScore": 0.33911884570671297,
+      "maxScore": 0.33911884570671297,
+      "firstRecalledAt": "2026-04-30T10:29:24.074Z",
+      "lastRecalledAt": "2026-04-30T10:29:24.074Z",
+      "queryHashes": [
+        "7ee1647f3fef"
+      ],
+      "recallDays": [
+        "2026-04-30"
+      ],
+      "conceptTags": [
+        "estratégia/segurança/contexto",
+        "agents.md",
+        "marcelo",
+        "enviou",
+        "referência",
+        "sobre",
+        "reduzir",
+        "uso"
+      ]
+    },
+    "memory:memory/sessions/2026-04-30.md:27:61": {
+      "key": "memory:memory/sessions/2026-04-30.md:27:61",
+      "path": "memory/sessions/2026-04-30.md",
+      "startLine": 27,
+      "endLine": 61,
+      "source": "memory",
+      "snippet": "- Google/gogcli: tokens de `atendimento@leevrecorretora.com.br` existem, mas falham com `aes.KeyUnwrap(): integrity check failed`; precisa reautenticar/reimportar token com keyring correto para restaurar Gmail/Sheets/Drive via CLI. - DNS atual de `leevrecorretora.com.br`: tem `brevo-code`, DKIM `mail._domainkey` e DMARC `v=DMARC1; p=none;`; DMARC ainda não tem `rua=mailto:rua@dmarc.brevo.com`. - Relatório operacional atualizado em `reports/fechamento-operacional-2026-04-30.md`. ## HubSpot — Consórcio configurado - Com autorização de Marcelo, HubSpot foi alterado via API. - Pipeline `default` renomeado para `Consórcio — Vendas`. - Etapas finais: 1. Lead Recebido 2. Primeiro Contato 3.",
+      "recallCount": 1,
+      "dailyCount": 0,
+      "groundedCount": 0,
+      "totalScore": 0.4592751719283744,
+      "maxScore": 0.4592751719283744,
+      "firstRecalledAt": "2026-04-30T10:38:29.321Z",
+      "lastRecalledAt": "2026-04-30T10:38:29.321Z",
+      "queryHashes": [
+        "968171be7454"
+      ],
+      "recallDays": [
+        "2026-04-30"
+      ],
+      "conceptTags": [
+        "google/gogcli",
+        "leevrecorretora.com.br",
+        "aes.keyunwrap",
+        "reautenticar/reimportar",
+        "gmail/sheets/drive",
+        "brevo-code",
+        "dmarc.brevo.com",
+        "google"
+      ]
+    }
+  }
+}
