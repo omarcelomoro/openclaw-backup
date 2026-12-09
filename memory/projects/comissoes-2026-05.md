@@ -1,0 +1,28 @@
+# Comissões 2026-05
+
+- Arquivo-base: `/root/.openclaw/workspace/artifacts/comissoes-2026-05.xlsx`
+- Situação: workbook reformatado para melhorar navegação e leitura.
+- Melhorias aplicadas:
+  - `PAINEL_2026-05` como primeira aba
+  - links internos para base, resumo, arquivos e modelo mensal
+  - freeze no cabeçalho das abas operacionais
+  - autofiltro em todas as abas principais
+  - larguras e cores mais amigáveis
+- Próximo passo natural: se o fluxo continuar nesse arquivo, evoluir o painel para um acompanhamento mensal mais visual.
+- Atualização 2026-06-11:
+  - dashboard regenerado em `/root/.openclaw/workspace/artifacts/comissoes-2026-05.xlsx`
+  - resumo executivo inclui TOKIO MARINE com 6 PDFs e R$ 1.671,70
+  - a aba `TOKIO_MARINE` foi consolidada com os 6 PDFs recebidos, somando 18 lançamentos e líquido total de R$ 1.671,70
+  - os lançamentos da Tokio ficam na aba `TOKIO_MARINE`; eles aparecem detalhados fora da `BASE` geral
+  - os lançamentos da Tokio também foram espelhados na `PAINEL_2026-05`, logo abaixo do dashboard, para aparecerem na primeira aba
+- Atualização 2026-06-14:
+  - Tokio Marine entrou no consolidado principal com 18 lançamentos e 6 PDFs
+  - a pasta Servopa foi lida e totalizada também, com 53 lançamentos, 3 PDFs e R$ 67.115,38
+  - a BASE agora inclui Tokio Marine e Servopa
+  - total geral atualizado para 241 linhas, 81 arquivos e R$ 138.139,42
+- Atualização 2026-06-15:
+  - corrigido o gerador em `scripts/build_comissoes_dashboard.py` para manter Servopa com 53 lançamentos, 3 PDFs e R$ 67.115,38 em todas as versões derivadas
+  - a nota e o quadro de resumo também foram alinhados para evitar que o placeholder antigo reapareça em novas saídas
+- Atualização 2026-06-15:
+  - ao conciliar com o workbook histórico mensal, a leitura confiável das abas de janeiro a junho precisa usar o fechamento final da aba (`TOTAL LIQUIDO` / `TOTAL A RECEBER`) e não a soma bruta das linhas
+  - as abas mensais têm subtotais e blocos internos de estorno / cartão / meses anteriores, então comparação linha a linha só faz sentido quando o mesmo bloco é identificado

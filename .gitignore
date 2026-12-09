@@ -1,0 +1,44 @@
+# Arquivos sensíveis - nunca commitar
+*.bak
+*.env
+.env*
+openclaw.json.bak
+
+# Mídia recebida (imagens, QR codes, attachments)
+media/
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.pdf
+
+# Cache e logs
+*.log
+.openclaw/
+tmp/
+
+# Saídas transitórias de testes
+state/nf-teste/
+
+# Secrets e credenciais
+gog_client_secret.json
+credentials/
+
+# Clones/imports locais e ferramentas auxiliares
+imports/github-references/
+
+# Ruido automatico de memoria
+memory/.dreams/
+
+# Artefatos locais que não devem subir
+browser-harness/
+downloads/
+
+# Local virtual environments
+.venvs/
+
+# Agent auth/secrets
+agents/*/auth-profiles.json
+agents/*/auth-state.json
+**/auth-profiles.json
+**/auth-state.json
